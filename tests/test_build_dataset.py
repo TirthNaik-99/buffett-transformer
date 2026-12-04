@@ -107,3 +107,23 @@ def test_ratio_explainer_pairs(tmp_path, monkeypatch):
     entries = bd.ratio_pairs(FakeClient(), "fake-model", per_rule=3, overview=15)
     assert len(entries) == 3 * (14 + 1)  # fake client returns 3 pairs per call
     assert all(e["source"] == "ratio guide" and e["input"] == "" for e in entries)
+
+
+def test_no_credits_stops_without_retrying():
+    class Quota(Exception):
+        code = "insufficient_quota"
+
+    class Completions:
+        calls = 0
+
+        def create(self, **kwargs):
+            Completions.calls += 1
+            raise Quota("Error code: 429 - You have no credits remaining.")
+
+    client = type("C", (), {"chat": type("Chat", (), {"completions": Completions()})()})()
+    try:
+        bd.call_llm(client, "m", "s", "u")
+        assert False, "should have stopped"
+    except bd.FatalAPIError:
+        pass
+    assert Completions.calls == 1

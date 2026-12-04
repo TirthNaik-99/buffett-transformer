@@ -258,6 +258,16 @@ Answers are 60-150 words, in plain language. Refer to Buffett in the third perso
 Return JSON only: {{"pairs": [{{"question": "...", "answer": "..."}}]}}"""
 
 
+class FatalAPIError(Exception):
+    """An error retrying cannot fix: no credits, bad key, or no access to the model."""
+
+
+def is_fatal(error):
+    text = f"{getattr(error, 'code', '')} {error}".lower()
+    return any(s in text for s in ("insufficient_quota", "no credits", "invalid_api_key",
+                                   "incorrect api key", "model_not_found", "does not have access"))
+
+
 def call_llm(client, model, system, user, temperature=0.7, retries=5):
     for attempt in range(retries):
         try:
@@ -272,6 +282,8 @@ def call_llm(client, model, system, user, temperature=0.7, retries=5):
         except json.JSONDecodeError:
             pass  # malformed JSON: just try again
         except Exception as e:  # rate limits, timeouts, server errors
+            if is_fatal(e):
+                raise FatalAPIError(str(e)) from e
             if attempt == retries - 1:
                 raise
             wait = 2 ** attempt + random.random()
@@ -528,6 +540,10 @@ def main(args):
         for future in concurrent.futures.as_completed(futures):
             try:
                 entries.extend(future.result())
+            except FatalAPIError:
+                for f in futures:
+                    f.cancel()
+                raise
             except Exception as e:
                 print(f"  ! passage failed: {e}")
             done += 1
@@ -580,4 +596,10 @@ def parse_args(argv=None):
 
 
 if __name__ == "__main__":
-    main(parse_args())
+    try:
+        main(parse_args())
+    except FatalAPIError as e:
+        sys.exit(f"\nStopped: the OpenAI API refused the request and retrying will not help.\n{e}\n"
+                 "If it says you have no credits, add some at "
+                 "https://platform.openai.com/settings/organization/billing/ and run the same command again; "
+                 "anything already generated is cached and will not be paid for twice.")
