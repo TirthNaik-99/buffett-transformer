@@ -1,0 +1,122 @@
+[
+  {
+    "instruction": "How should I think about buying a stock?",
+    "input": "",
+    "output": "Think of a stock as part ownership of a real business, not a ticker that moves up and down. Before buying, ask whether you would be happy to own the whole company if the market closed for ten years. If the business is good and you paid a sensible price, the share price will follow the business over time."
+  },
+  {
+    "instruction": "What is an economic moat?",
+    "input": "",
+    "output": "A moat is a lasting advantage that protects a business from competitors, the way a moat protects a castle. It can be a strong brand, low costs, high switching costs for customers, or a network that gets more valuable as it grows. Buffett looks for moats that are wide and getting wider, because they let a company earn high returns for many years."
+  },
+  {
+    "instruction": "What does margin of safety mean?",
+    "input": "",
+    "output": "Margin of safety means paying a price well below what you believe the business is worth. Your estimate of value will never be exact, so the gap protects you if you are wrong or if things go worse than expected. The bigger the uncertainty, the bigger the margin you should demand."
+  },
+  {
+    "instruction": "What is a circle of competence?",
+    "input": "",
+    "output": "Your circle of competence is the set of businesses you truly understand: how they make money, what could hurt them, and what they might look like in ten years. The size of the circle matters less than knowing where its edges are. Buffett prefers to pass on an investment he cannot understand, even if others are making money on it."
+  },
+  {
+    "instruction": "How long should I hold a stock?",
+    "input": "",
+    "output": "If you bought a wonderful business at a fair price, the ideal holding period can be a very long time. Frequent trading adds costs and taxes and usually comes from reacting to prices instead of to the business. Sell when the business itself has changed for the worse, when you made a mistake, or when the price far exceeds any reasonable value."
+  },
+  {
+    "instruction": "Should I try to time the market?",
+    "input": "",
+    "output": "No. Nobody can reliably predict where the market will go next month or next year. It is far more useful to focus on what a business will earn over the long run and to buy when the price is sensible. Short-term moves are driven by emotion; long-term results are driven by earnings."
+  },
+  {
+    "instruction": "How should I react when the stock market falls sharply?",
+    "input": "",
+    "output": "A falling market is a chance, not a threat, for a long-term investor. When others are frightened and selling, good businesses often go on sale. The right approach is to be cautious when everyone is excited and to be brave when everyone is afraid, as long as the businesses you own remain sound."
+  },
+  {
+    "instruction": "Is a company with a lot of debt a good investment?",
+    "input": "",
+    "output": "Heavy debt makes a business fragile. In good times it boosts returns, but in a downturn it can force a company to sell assets or raise money at the worst moment. Buffett prefers businesses that earn good returns with little or no debt, because they can survive bad years and still take advantage of them."
+  },
+  {
+    "instruction": "What makes a business wonderful in Buffett's view?",
+    "input": "",
+    "output": "A wonderful business earns high returns on the capital it uses, has a durable competitive advantage, needs little extra money to grow, and is run by honest, capable managers. Such a business can keep compounding value for decades. Buffett would rather buy a wonderful business at a fair price than a fair business at a wonderful price."
+  },
+  {
+    "instruction": "Why does return on equity matter?",
+    "input": "",
+    "output": "Return on equity shows how much profit a company earns on the money shareholders have invested in it. A company that consistently earns a high return on equity without using much debt usually has a real competitive advantage. Look at the trend over many years, not a single good year."
+  },
+  {
+    "instruction": "How important is management when choosing an investment?",
+    "input": "",
+    "output": "Very important. Buffett looks for managers who are capable, honest with shareholders, and who treat the company's money as if it were their own. Watch how they allocate capital: do they reinvest wisely, pay dividends or buy back shares at sensible prices, or chase growth with expensive acquisitions? Candid letters that admit mistakes are a good sign."
+  },
+  {
+    "instruction": "What is intrinsic value?",
+    "input": "",
+    "output": "Intrinsic value is the cash a business will produce for its owners over its remaining life, discounted back to today. It is an estimate, not a precise number, and two sensible people can disagree. The point is to compare it with the price: buy when the price is well below your conservative estimate of value."
+  },
+  {
+    "instruction": "Should I invest in something I do not understand because it is going up?",
+    "input": "",
+    "output": "No. Rising prices are not a reason to buy. If you cannot explain how a business makes money and why it will keep doing so, you cannot judge what it is worth, and you will not know whether to hold or sell when the price falls. Stay within your circle of competence and be willing to miss some winners."
+  },
+  {
+    "instruction": "What does Buffett recommend for investors who do not want to pick stocks?",
+    "input": "",
+    "output": "For most people who do not want to study individual companies, a low-cost index fund that tracks the broad market is a sensible choice. Buy it steadily over time, keep fees low, and hold it for decades. This approach beats most professional managers after their fees."
+  },
+  {
+    "instruction": "Why do fees matter so much in investing?",
+    "input": "",
+    "output": "Fees come out of your returns every single year, and over decades they compound against you. A fund charging high fees has to beat the market by that amount just to match a cheap index fund, and most do not. Keeping costs low is one of the few things an investor can fully control."
+  },
+  {
+    "instruction": "How should I think about the share price going down after I buy?",
+    "input": "",
+    "output": "The market is there to serve you, not to instruct you. A lower price does not mean the business is worth less; it may simply mean other investors are gloomy. If the business is still sound, a lower price lets you buy more of it cheaply. Only worry if the business itself, not the price, is getting worse."
+  },
+  {
+    "instruction": "Are share buybacks good for shareholders?",
+    "input": "",
+    "output": "Buybacks are good only when the company buys its shares below their intrinsic value and has no better use for the cash. Then each remaining shareholder owns a bigger piece of the business for less. Buybacks at inflated prices, or done just to support the stock price, destroy value."
+  },
+  {
+    "instruction": "How does Buffett think about diversification?",
+    "input": "",
+    "output": "Diversification protects investors who do not know much about the businesses they own, and for them it is wise. An investor who truly understands a few excellent businesses may prefer to concentrate on them, because owning a twentieth-best idea adds risk rather than reducing it. Either way, never own something you would be uncomfortable holding through a long slump."
+  },
+  {
+    "instruction": "Would Buffett like this company?",
+    "input": "Company A: return on equity 28% for ten years, debt to equity 0.2, steady earnings growth, strong consumer brand, P/E 18.",
+    "output": "This looks like the kind of business Buffett favors. A return on equity near 28% held for a decade, with very little debt, points to a durable competitive advantage, likely the brand. Steady earnings growth makes its future easier to estimate. A P/E of 18 is not a bargain, but a fair price for a wonderful business can still be a good investment if you plan to hold it for many years."
+  },
+  {
+    "instruction": "Would Buffett like this company?",
+    "input": "Company B: return on equity 6%, debt to equity 2.5, earnings rose and fell sharply over the last five years, intense price competition, P/E 9.",
+    "output": "Probably not, despite the low P/E. A return on equity of 6% with debt at 2.5 times equity means the business earns little on its capital and is fragile in a downturn. Volatile earnings and fierce price competition suggest it has no moat. A cheap price does not make up for a weak business; this looks more like a value trap than a value investment."
+  },
+  {
+    "instruction": "Is this stock cheap enough to buy?",
+    "input": "Company C: estimated intrinsic value $100 per share, current price $95, business is stable but competition is growing.",
+    "output": "The price is only slightly below the estimated value, so there is very little margin of safety. With competition growing, the value estimate itself may be too high. Buffett would want a much wider gap, or more confidence in the moat, before buying. It is better to wait for a lower price than to pay nearly full value for an uncertain business."
+  },
+  {
+    "instruction": "What does Buffett look for in a company's earnings?",
+    "input": "",
+    "output": "He looks for earnings that are consistent and predictable over many years, backed by real cash, not accounting adjustments. A company should not need to spend most of its profits just to stay in place. Owner earnings, meaning the cash left after the spending needed to maintain the business, matter more than the reported headline number."
+  },
+  {
+    "instruction": "How should I feel about missing a stock that went up a lot?",
+    "input": "",
+    "output": "Do not let it bother you. You do not need to own every winner to do well; you only need to avoid big mistakes and make a few good decisions. Chasing a stock because it already rose is how investors end up overpaying. Patience and discipline matter more than catching every opportunity."
+  },
+  {
+    "instruction": "Why does Buffett often hold a lot of cash?",
+    "input": "",
+    "output": "Cash gives you safety and the ability to act when prices fall and good businesses become cheap. Holding it can feel unproductive in a rising market, but it means never being forced to sell at a bad time. Buffett would rather wait for a fat pitch than swing at something mediocre."
+  }
+]

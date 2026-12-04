@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Model weights and outputs (too large for git; keep them in Google Drive)
+*.pth
+gpt2/
+results/
+
+# macOS
+.DS_Store

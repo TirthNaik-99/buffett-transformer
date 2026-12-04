@@ -1,0 +1,8 @@
+torch>=2.2
+tiktoken>=0.5
+numpy
+requests
+tqdm
+matplotlib        # loss plot (optional)
+tensorflow>=2.16  # only to read OpenAI's GPT-2 checkpoint; preinstalled on Colab
+pytest            # tests
