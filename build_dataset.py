@@ -268,7 +268,10 @@ def is_fatal(error):
                                    "incorrect api key", "model_not_found", "does not have access"))
 
 
-def call_llm(client, model, system, user, temperature=0.7, retries=5):
+_shown_errors = set()
+
+
+def call_llm(client, model, system, user, temperature=0.7, retries=8):
     for attempt in range(retries):
         try:
             response = client.chat.completions.create(
@@ -286,8 +289,16 @@ def call_llm(client, model, system, user, temperature=0.7, retries=5):
                 raise FatalAPIError(str(e)) from e
             if attempt == retries - 1:
                 raise
-            wait = 2 ** attempt + random.random()
-            print(f"  retrying in {wait:.0f}s ({type(e).__name__})")
+            kind = type(e).__name__
+            if kind not in _shown_errors:  # show OpenAI's full message once per error type
+                _shown_errors.add(kind)
+                print(f"  {kind}: {str(e)[:300]}")
+                if kind == "RateLimitError":
+                    print("  (Too many requests for your account's limit. If this keeps up, "
+                          "stop with Ctrl+C and rerun with --workers 2; nothing is lost.)")
+            # Wait longer each time (up to a minute), with jitter so threads don't retry together
+            wait = min(60, 2 ** attempt) + random.uniform(0, 2)
+            print(f"  retrying in {wait:.0f}s ({kind})")
             time.sleep(wait)
     return {}
 
