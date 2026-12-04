@@ -7,6 +7,10 @@ matplotlib        # loss plot (optional)
 tensorflow>=2.16  # only to read OpenAI's GPT-2 checkpoint; preinstalled on Colab
 pytest            # tests
 
+# Stock ratios (buffett_ratios.py)
+yfinance
+pandas
+
 # Only for build_dataset.py
 openai>=1.40
 pypdf>=4.0

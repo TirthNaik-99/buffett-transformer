@@ -5,8 +5,9 @@
 #    letters, meeting transcripts, essays).
 # 2. Splits them into ~600-word passages and skips financial tables.
 # 3. Asks an OpenAI model to write question-answer pairs from each passage.
-# 4. Adds Q&A pairs about made-up companies' stock numbers, so the chatbot learns
-#    to judge the numbers the UI passes in as context.
+# 4. Adds Q&A pairs that explain Buffett's financial-statement ratios (from the course
+#    assignment), and pairs that judge made-up companies' ratios in the exact format
+#    buffett_ratios.ratios_to_context() produces, so the chatbot can read the dashboard.
 # 5. Filters weak pairs, removes duplicates, and writes the dataset.
 #
 # Results are cached in data/raw/, so if it stops you can rerun it and it continues.
@@ -27,7 +28,7 @@ import re
 import sys
 import time
 
-from buffett_config import format_stock_context
+from buffett_ratios import RULES, ratios_to_context
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RAW_DIR = os.path.join(ROOT, "data", "raw")
@@ -206,23 +207,55 @@ Rules:
 Return JSON only: {{"pairs": [{{"question": "...", "context": "...", "answer": "..."}}]}}"""
 
 STOCK_SYSTEM = (
-    "You judge companies by Warren Buffett's value-investing principles: durable "
-    "competitive advantage, high returns on equity without heavy debt, consistent "
-    "earnings, honest capable management, staying within a circle of competence, and "
-    "a margin of safety in the price. You explain your reasoning in plain language."
+    "You judge companies by Warren Buffett's value-investing principles and his "
+    "financial-statement rules of thumb: gross margin of 40% or more, SG&A and R&D each "
+    "30% or less of gross profit, depreciation 10% or less of gross profit, interest "
+    "expense 15% or less of operating income, a tax rate near the full corporate rate, "
+    "net margin of 20% or more, growing EPS and retained earnings, more cash than debt, "
+    "adjusted debt to equity below 0.80, no preferred stock, share buybacks, and CapEx "
+    "below 25% of net income. You explain your reasoning in plain language."
 )
 
-STOCK_TEMPLATE = """Answer each question about the company profile it comes with, the way a Buffett-style value investor would.
+STOCK_TEMPLATE = """Answer each question about the company's financial ratios it comes with, the way a Buffett-style value investor would.
 
 Rules:
-- 70-140 words per answer.
-- Refer to the specific numbers in the profile and explain what each means in Buffett's terms.
-- End with a clear verdict: attractive, attractive only at a lower price, outside the circle of competence, or unattractive.
+- 80-150 words per answer.
+- Refer to the specific ratios and explain what they say about the business in Buffett's terms (moat, pricing power, need for debt or heavy spending, consistency).
+- Rules of thumb are guides, not laws: weigh the most important ones (margins, debt, consistent earnings) more than a single miss.
+- If many ratios are "not available" (common for banks and insurers), say these rules do not fit that kind of business well.
+- End with a clear verdict: looks like a Buffett-style business, worth a closer look, or does not fit Buffett's criteria. Do not mention the share price, which is not given.
 - Use only the numbers given; do not invent facts about the company. Refer to Buffett in the third person.
 
 {items}
 
 Return JSON only: {{"answers": ["answer 1", "answer 2", ...]}} with exactly {n} answers in the same order."""
+
+RATIO_SYSTEM = (
+    "You create training data for a small chatbot that teaches Warren Buffett's "
+    "financial-statement rules of thumb to students. Your answers are accurate, "
+    "plain-language and consistent with the rule definitions you are given."
+)
+
+RATIO_TEMPLATE = """Rule: {name}
+Statement: {statement}
+Formula: {formula}
+Buffett's rule of thumb: {rule}
+Buffett's logic: {logic}
+
+Write {n} different question-answer pairs that teach this ratio. Cover: what it measures, how to calculate it, the threshold and why Buffett uses it, what it means when a company fails it, how to read an example value (make up a clearly hypothetical number), common exceptions or limits, and how it connects to an economic moat. Vary the wording a lot.
+
+Answers are 50-130 words, in plain language. Refer to Buffett in the third person.
+
+Return JSON only: {{"pairs": [{{"question": "...", "answer": "..."}}]}}"""
+
+RATIO_OVERVIEW = """Buffett's financial-statement rules of thumb:
+{rules}
+
+Write {n} different question-answer pairs about using these rules together: which matter most, how to screen a company with them, why they point to a durable competitive advantage, why one year is not enough and trends matter, why they fit banks, insurers and young companies poorly, how they relate to the price you pay and margin of safety, and what to do when a company passes some and fails others. Vary the wording a lot.
+
+Answers are 60-150 words, in plain language. Refer to Buffett in the third person.
+
+Return JSON only: {{"pairs": [{{"question": "...", "answer": "..."}}]}}"""
 
 
 def call_llm(client, model, system, user, temperature=0.7, retries=5):
@@ -298,70 +331,101 @@ def pairs_from_chunk(client, model, chunk, n):
 # Made-up stock profiles
 #####################################
 
-ARCHETYPES = [
-    # (sectors, ranges, notes)
-    (["Consumer staples", "Beverages", "Household products"],
-     dict(roe=(20, 40), debt_to_equity=(0.0, 0.6), pe=(15, 25), gross_margin=(40, 70),
-          earnings_growth=(6, 15), fcf_margin=(12, 30)),
-     ["Strong brand with loyal customers", "Has raised prices for years without losing customers"]),
-    (["Software", "Payments", "Consumer brands"],
-     dict(roe=(22, 45), debt_to_equity=(0.0, 0.5), pe=(40, 80), gross_margin=(55, 85),
-          earnings_growth=(10, 20), fcf_margin=(20, 35)),
-     ["Excellent business, but the market already loves it", "Dominant market position"]),
-    (["Department stores", "Textiles", "Newspapers", "Airlines"],
-     dict(roe=(2, 8), debt_to_equity=(1.5, 4.0), pe=(5, 10), gross_margin=(10, 25),
-          earnings_growth=(-8, 2), fcf_margin=(0, 5)),
-     ["Intense price competition", "Shrinking market", "Needs heavy spending to keep up"]),
-    (["Steel", "Oil and gas", "Mining", "Chemicals"],
-     dict(roe=(5, 20), debt_to_equity=(0.5, 1.5), pe=(6, 14), gross_margin=(15, 30),
-          earnings_growth=(-10, 15), fcf_margin=(2, 12)),
-     ["Profits rise and fall with commodity prices", "Sells a product customers buy on price"]),
-    (["Restaurants", "Fitness clubs", "Real estate developers"],
-     dict(roe=(15, 35), debt_to_equity=(2.5, 6.0), pe=(25, 50), gross_margin=(20, 45),
-          earnings_growth=(15, 30), fcf_margin=(-5, 5)),
-     ["Fast growth funded with borrowed money", "Opens many new locations each year"]),
-    (["Railroads", "Utilities", "Industrial distribution", "Furniture retail"],
-     dict(roe=(15, 25), debt_to_equity=(0.1, 0.8), pe=(8, 13), gross_margin=(30, 50),
-          earnings_growth=(4, 10), fcf_margin=(10, 20)),
-     ["Market is worried about one bad quarter", "Long record of steady profits"]),
-    (["Biotech", "Electric vehicles", "Social media apps", "Crypto exchanges"],
-     dict(roe=(-10, 30), debt_to_equity=(0.0, 1.0), pe=(60, 200), gross_margin=(30, 80),
-          earnings_growth=(20, 60), fcf_margin=(-20, 10)),
-     ["Fast-changing technology", "Hard to predict what the business looks like in 10 years"]),
-    (["Property and casualty insurance", "Reinsurance"],
-     dict(roe=(10, 18), debt_to_equity=(0.1, 0.4), pe=(10, 16), gross_margin=None,
-          earnings_growth=(3, 10), fcf_margin=None),
-     ["Disciplined underwriting; combined ratio below 100%", "Invests a large float from policyholders"]),
-]
+# Ranges for made-up companies, by type. Values are fractions (0.45 = 45%) or ratios.
+# None means "not available", as yfinance reports for some businesses.
+ARCHETYPES = {
+    "wide-moat consumer brand": dict(
+        gross_margin=(.45, .70), sga_margin=(.15, .45), rnd_margin=None, depreciation_margin=(.02, .08),
+        interest_margin=(.02, .12), tax_rate=(.19, .25), net_margin=(.18, .30), eps_growth=(1.03, 1.15),
+        cash_to_debt=(1.2, 4.0), adjusted_debt_to_equity=(.2, .8), preferred_stock=0,
+        retained_earnings_growth=(1.02, 1.10), treasury_stock=1, capex_margin=(.08, .25)),
+    "high-R&D technology": dict(
+        gross_margin=(.55, .80), sga_margin=(.15, .35), rnd_margin=(.25, .50), depreciation_margin=(.03, .10),
+        interest_margin=(0, .05), tax_rate=(.12, .22), net_margin=(.15, .35), eps_growth=(.90, 1.30),
+        cash_to_debt=(1.5, 6.0), adjusted_debt_to_equity=(.1, .6), preferred_stock=0,
+        retained_earnings_growth=(.95, 1.20), treasury_stock=1, capex_margin=(.05, .20)),
+    "capital-heavy commodity producer": dict(
+        gross_margin=(.15, .35), sga_margin=(.05, .20), rnd_margin=None, depreciation_margin=(.15, .40),
+        interest_margin=(.10, .40), tax_rate=(.15, .25), net_margin=(.03, .10), eps_growth=(.70, 1.30),
+        cash_to_debt=(.3, 1.5), adjusted_debt_to_equity=(.6, 1.5), preferred_stock=(0, 1),
+        retained_earnings_growth=(.95, 1.08), treasury_stock=(0, 1), capex_margin=(.5, 1.5)),
+    "debt-laden company": dict(
+        gross_margin=(.25, .45), sga_margin=(.25, .50), rnd_margin=None, depreciation_margin=(.08, .20),
+        interest_margin=(.25, .70), tax_rate=(.05, .20), net_margin=(.01, .08), eps_growth=(.60, 1.10),
+        cash_to_debt=(.1, .8), adjusted_debt_to_equity=(1.0, 3.0), preferred_stock=(0, 1),
+        retained_earnings_growth=(.90, 1.03), treasury_stock=0, capex_margin=(.3, .9)),
+    "borderline company": dict(
+        gross_margin=(.35, .48), sga_margin=(.25, .38), rnd_margin=(0, .15), depreciation_margin=(.07, .14),
+        interest_margin=(.10, .20), tax_rate=(.17, .24), net_margin=(.12, .22), eps_growth=(.95, 1.10),
+        cash_to_debt=(.8, 1.5), adjusted_debt_to_equity=(.6, 1.0), preferred_stock=0,
+        retained_earnings_growth=(1.0, 1.06), treasury_stock=1, capex_margin=(.2, .35)),
+    "bank or financial company": dict(
+        gross_margin=None, sga_margin=None, rnd_margin=None, depreciation_margin=None,
+        interest_margin=None, tax_rate=(.18, .24), net_margin=(.20, .35), eps_growth=(.90, 1.15),
+        cash_to_debt=(1.0, 6.0), adjusted_debt_to_equity=(.05, .30), preferred_stock=1,
+        retained_earnings_growth=(1.03, 1.12), treasury_stock=1, capex_margin=None),
+    "fading former leader": dict(
+        gross_margin=(.40, .55), sga_margin=(.30, .50), rnd_margin=(0, .10), depreciation_margin=(.05, .12),
+        interest_margin=(.05, .20), tax_rate=(.18, .23), net_margin=(.08, .15), eps_growth=(.75, .97),
+        cash_to_debt=(.7, 1.5), adjusted_debt_to_equity=(.5, .9), preferred_stock=0,
+        retained_earnings_growth=(.96, 1.01), treasury_stock=1, capex_margin=(.15, .35)),
+}
 
 STOCK_QUESTIONS = [
-    "Would Buffett invest in this company?",
-    "Is this a good business by Buffett's standards?",
-    "Does this stock offer a margin of safety?",
-    "What would worry Buffett about this company?",
-    "How would Buffett judge this company's debt?",
-    "Should a long-term investor buy this stock?",
-    "Does this company look like it has an economic moat?",
-    "Is this stock cheap or expensive in Buffett's view?",
-    "What are the strengths and weaknesses of this company for a value investor?",
+    "Based on these financials, would Buffett invest in this company?",
+    "Which of Buffett's rules does this company pass and which does it fail?",
+    "Does this company look like it has a durable competitive advantage?",
+    "Is this company's debt a concern from Buffett's point of view?",
+    "Summarize these financial ratios the way Buffett would.",
+    "What is the biggest weakness in these financials for a value investor?",
+    "What do the margins tell us about this business?",
+    "Should a long-term investor be interested in this company?",
     "Would this company pass a Buffett-style stock screen?",
+    "What would Buffett like and dislike about this company?",
 ]
 
 
 def make_profiles(count, seed=7):
     rng = random.Random(seed)
+    names = list(ARCHETYPES)
     profiles = []
     for i in range(count):
-        sectors, ranges, notes = ARCHETYPES[i % len(ARCHETYPES)]
-        stock = {"name": f"Company {i + 1:03d}", "sector": rng.choice(sectors)}
+        ranges = ARCHETYPES[names[i % len(names)]]
+        values = {}
         for key, span in ranges.items():
-            if span is not None:
-                lo, hi = span
-                stock[key] = round(rng.uniform(lo, hi), 2 if key == "debt_to_equity" else 1)
-        stock["notes"] = rng.choice(notes)
-        profiles.append({"context": format_stock_context(stock),
-                         "question": rng.choice(STOCK_QUESTIONS)})
+            if span is None:
+                values[key] = None
+            elif isinstance(span, tuple) and key in ("preferred_stock", "treasury_stock"):
+                values[key] = rng.choice(span)
+            elif isinstance(span, tuple):
+                values[key] = rng.uniform(*span)
+            else:
+                values[key] = span
+        ticker = "".join(rng.choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ") for _ in range(4))
+        context = ratios_to_context(name=ticker, year=rng.randint(2015, 2025), values=values)
+        profiles.append({"context": context, "question": rng.choice(STOCK_QUESTIONS)})
     return profiles
+
+
+def ratio_pairs(client, model, per_rule=15, overview=30):
+    """Q&A pairs that explain each of Buffett's ratios, plus how to use them together."""
+    jobs = []
+    for key, statement, name, formula, rule, _, _, logic in RULES:
+        jobs.append(RATIO_TEMPLATE.format(name=name, statement=statement, formula=formula,
+                                          rule=rule, logic=logic, n=per_rule))
+    rules_text = "\n".join(f"- {r[2]} = {r[3]}; rule: {r[4]}" for r in RULES)
+    for _ in range(max(0, overview) // 15):
+        jobs.append(RATIO_OVERVIEW.format(rules=rules_text, n=15) + f"\n(Batch {len(jobs)})")
+
+    entries = []
+    for user in jobs:
+        raw = cached("ratio", f"{model}|{user}",
+                     lambda: call_llm(client, model, RATIO_SYSTEM, user).get("pairs", []))
+        for p in raw if isinstance(raw, list) else []:
+            if isinstance(p, dict):
+                entries.append({"instruction": (p.get("question") or "").strip(), "input": "",
+                                "output": (p.get("answer") or "").strip(), "source": "ratio guide"})
+    return entries
 
 
 def stock_pairs(client, model, count, batch_size=5, workers=8):
@@ -430,7 +494,9 @@ def main(args):
     chunks = build_chunks(docs, args.chunk_words)
     words = sum(len(c["text"].split()) for c in chunks)
     print(f"\n{len(docs)} documents -> {len(chunks)} passages ({words:,} words)")
-    print(f"Planned: up to {len(chunks) * args.pairs_per_chunk:,} passage pairs + {args.stock_pairs} stock pairs")
+    ratio_total = len(RULES) * args.ratio_pairs_per_rule + 30
+    print(f"Planned: up to {len(chunks) * args.pairs_per_chunk:,} passage pairs + "
+          f"{ratio_total} ratio-explainer pairs + {args.stock_pairs} stock-ratio pairs")
     est_in = int((words * 1.35) + len(chunks) * 450 + args.stock_pairs * 120)
     est_out = int(len(chunks) * args.pairs_per_chunk * 170 + args.stock_pairs * 150)
     print(f"Estimated tokens: ~{est_in / 1e6:.1f}M input, ~{est_out / 1e6:.1f}M output "
@@ -443,7 +509,8 @@ def main(args):
     if args.limit_chunks:
         chunks = random.Random(1).sample(chunks, min(args.limit_chunks, len(chunks)))
         args.stock_pairs = min(args.stock_pairs, 5)
-        print(f"Test run: {len(chunks)} passages, {args.stock_pairs} stock pairs")
+        args.ratio_pairs_per_rule = min(args.ratio_pairs_per_rule, 3)
+        print(f"Test run: {len(chunks)} passages, {args.stock_pairs} stock pairs, a few ratio pairs")
 
     if not os.environ.get("OPENAI_API_KEY"):
         sys.exit("Set OPENAI_API_KEY first:  export OPENAI_API_KEY=your-key")
@@ -467,6 +534,11 @@ def main(args):
             if done % 25 == 0 or done == len(futures):
                 print(f"  passages {done}/{len(futures)}, pairs so far {len(entries)}")
 
+    if args.ratio_pairs_per_rule:
+        print("Generating pairs that explain Buffett's financial ratios")
+        entries.extend(ratio_pairs(client, args.model, args.ratio_pairs_per_rule,
+                                   overview=0 if args.limit_chunks else 30))
+
     if args.stock_pairs:
         print(f"Generating {args.stock_pairs} stock-profile pairs")
         entries.extend(stock_pairs(client, args.model, args.stock_pairs, workers=args.workers))
@@ -482,8 +554,9 @@ def main(args):
 
     with_context = sum(1 for e in entries if e["input"])
     stock = sum(1 for e in entries if e["source"] == "made-up stock profile")
+    ratio = sum(1 for e in entries if e["source"] == "ratio guide")
     print(f"\nKept {len(entries):,} of {raw_count:,} generated pairs "
-          f"({with_context:,} with context, {stock:,} stock profiles)")
+          f"({with_context:,} with context, {stock:,} stock-ratio profiles, {ratio:,} ratio explainers)")
     print(f"Saved to {args.out}")
     print("Next: read a random sample and delete bad pairs, then train with buffett_finetune.py")
 
@@ -495,6 +568,8 @@ def parse_args(argv=None):
     p.add_argument("--pairs-per-chunk", type=int, default=5)
     p.add_argument("--chunk-words", type=int, default=600)
     p.add_argument("--stock-pairs", type=int, default=400, help="Pairs about made-up stock profiles")
+    p.add_argument("--ratio-pairs-per-rule", type=int, default=15,
+                   help="Pairs explaining each of the 14 financial ratios")
     p.add_argument("--max-pairs", type=int, default=5000, help="Cap on the final dataset size")
     p.add_argument("--workers", type=int, default=8, help="Parallel API requests")
     p.add_argument("--max-letters", type=int, default=None, help="Only use the first N documents")

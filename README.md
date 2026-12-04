@@ -15,6 +15,7 @@ Warren Buffett explains them in his shareholder letters.
 | `buffett_config.py` | The Buffett prompt template and model sizes, shared by training and chat. |
 | `buffett_finetune.py` | Finetunes the model on our Buffett Q&A data and saves `buffett-gpt2-<size>.pth`. |
 | `buffett_chat.py` | Loads the trained model. `answer(question, context)` is what the UI calls. |
+| `buffett_ratios.py` | Buffett's 14 financial-statement rules of thumb from the course assignment, computed from yfinance for any ticker, plus the context text the chatbot reads. |
 | `build_dataset.py` | Builds the full dataset: downloads Berkshire's letters and drafts Q&A pairs with the OpenAI API. |
 | `data/buffett-sample.json` | 24 example Q&A pairs, written for this project, that show the data format. |
 | `tests/test_pipeline.py` | Checks that the model, data pipeline, training and chat all run. |
@@ -35,9 +36,10 @@ A JSON list. `input` is optional context: a stock's numbers or a passage from a 
 
 `build_dataset.py` downloads all 49 Berkshire documents (the shareholder letters 1977–2024
 and the Owner's Manual), splits them into ~950 passages, and asks an OpenAI model to write
-Q&A pairs from each one. It also writes ~400 pairs about made-up companies' stock numbers,
-so the model learns to judge the numbers the UI passes in. Weak pairs and duplicates are
-removed. Expect 3,000–5,000 pairs in `data/buffett-data.json`.
+Q&A pairs from each one. It also writes ~240 pairs that explain each of Buffett's
+financial ratios from the assignment, and ~400 pairs that judge made-up companies' ratios
+in the same format the dashboard sends the chatbot. Weak pairs and duplicates are removed.
+Expect 3,000–5,000 pairs in `data/buffett-data.json`.
 
 ```bash
 pip install -r requirements.txt
@@ -54,8 +56,8 @@ python build_dataset.py                    # full run, about 20-40 minutes
 - Read a random sample of the output and delete bad pairs before training.
 - Never commit your API key.
 
-Stock numbers in `input` use the layout from `format_stock_context()` in
-`buffett_config.py`. The UI should build its context with the same function.
+The compiled "All Berkshire Hathaway Letters" PDF from the course holds the same 1977–2020
+letters the script already downloads, so it is not added (it would only duplicate pairs).
 
 ## Train in Google Colab
 
@@ -72,18 +74,28 @@ Runtime → Change runtime type → **T4 GPU**, then:
 - Outputs: `buffett-gpt2-355M.pth` (the model), `results/loss-plot.png`, and
   `results/test-responses.json` (the model's answers to held-out questions next to the real answers).
 - Stop adding epochs when the validation loss in the plot starts going up.
-- Out of GPU memory: add `--max-length 256` or `--batch-size 4`, or use `--model 124M`.
+- Out of GPU memory: add `--batch-size 2`, or use `--model 124M`. Keep `--max-length` at 768
+  if you can; stock-ratio examples are about 600 tokens long.
 - Colab deletes files when the session ends. Copy the `.pth` file to Google Drive.
 
 ## Use the model (for the UI)
 
 ```python
 from buffett_chat import answer
+from buffett_ratios import analyze, ratio_table, ratios_to_context
 
 answer("How should I react when the market falls?")
-answer("Would Buffett like this company?",
-       context="Ticker: KO, ROE: 40%, Debt/Equity: 1.6, P/E: 24")
+
+result = analyze("KO")             # downloads KO's statements from yfinance
+result["statements"]["income"]     # also "balance" and "cashflow", for the dashboard
+ratio_table(result)                # each ratio: value, Buffett's rule, pass/fail, logic
+answer("Would Buffett invest in this company?", context=ratios_to_context(result))
 ```
+
+Always build stock context with `ratios_to_context()`: the model was trained on that exact
+format. The ratios follow the course assignment's formulas, with two fixes: growth is only
+computed when last year's value was positive, and share buybacks in the cash flow statement
+count as treasury stock (Apple, for example, cancels repurchased shares).
 
 The model file is read from `buffett-gpt2-355M.pth`, or from the path in the
 `BUFFETT_MODEL_PATH` environment variable. It runs on CPU too, just more slowly.

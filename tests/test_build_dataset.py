@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import build_dataset as bd  # noqa: E402
-from buffett_config import format_stock_context  # noqa: E402
+from buffett_ratios import check, ratios_to_context  # noqa: E402
 
 PASSAGE = (
     "Our approach is to buy wonderful businesses at sensible prices. "
@@ -77,7 +77,8 @@ def test_stock_pairs_and_dedupe(tmp_path, monkeypatch):
     monkeypatch.setattr(bd, "CACHE_DIR", str(tmp_path))
     entries = bd.stock_pairs(FakeClient(), "fake-model", count=12, batch_size=5, workers=2)
     assert len(entries) == 12
-    assert entries[0]["input"].startswith("Company: Company 001")
+    assert entries[0]["input"].startswith("Company: ")
+    assert "Gross margin:" in entries[0]["input"] and "Buffett rules with data" in entries[0]["input"]
     # Same question with different numbers must survive dedupe
     assert len(bd.dedupe(entries)) == 12
 
@@ -86,6 +87,23 @@ def test_stock_pairs_and_dedupe(tmp_path, monkeypatch):
     assert len(bd.dedupe([a, b])) == 1
 
 
-def test_stock_context_format():
-    text = format_stock_context({"name": "Coca-Cola", "roe": 40, "debt_to_equity": 1.6, "pe": 24})
-    assert text == "Company: Coca-Cola\nReturn on equity (5-yr avg): 40%\nDebt to equity: 1.60\nP/E ratio: 24.0"
+def test_ratio_context_format():
+    text = ratios_to_context(name="KO", year=2025, values={
+        "gross_margin": 0.616, "sga_margin": 0.492, "rnd_margin": None,
+        "adjusted_debt_to_equity": 0.77, "preferred_stock": 0.0, "treasury_stock": 5.0,
+        "cash_to_debt": float("inf")})
+    lines = text.splitlines()
+    assert lines[0] == "Company: KO (fiscal year 2025)"
+    assert "Gross margin: 61.6% (rule: 40% or higher) - passes" in lines
+    assert "SG&A expense margin: 49.2% (rule: 30% or lower) - fails" in lines
+    assert "R&D expense margin: not available" in lines
+    assert "Cash vs. debt: no debt (rule: above 1.00x (more cash than debt)) - passes" in lines
+    assert lines[-1] == "Passes 5 of 6 Buffett rules with data"
+    assert check("tax_rate", 0.19) is True and check("tax_rate", 0.12) is False
+
+
+def test_ratio_explainer_pairs(tmp_path, monkeypatch):
+    monkeypatch.setattr(bd, "CACHE_DIR", str(tmp_path))
+    entries = bd.ratio_pairs(FakeClient(), "fake-model", per_rule=3, overview=15)
+    assert len(entries) == 3 * (14 + 1)  # fake client returns 3 pairs per call
+    assert all(e["source"] == "ratio guide" and e["input"] == "" for e in entries)

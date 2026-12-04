@@ -221,9 +221,10 @@ def parse_args(argv=None):
     p.add_argument("--data", default="data/buffett-sample.json", help="JSON list of instruction/input/output")
     p.add_argument("--model", default="355M", choices=["124M", "355M", "774M"], help="GPT-2 size to start from")
     p.add_argument("--epochs", type=int, default=3)
-    p.add_argument("--batch-size", type=int, default=8)
+    p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--lr", type=float, default=5e-5)
-    p.add_argument("--max-length", type=int, default=512, help="Max tokens per example; lower it if you run out of GPU memory")
+    p.add_argument("--max-length", type=int, default=768,
+                   help="Max tokens per example. Stock-ratio examples need ~600; lower it only if you run out of GPU memory")
     p.add_argument("--max-new-tokens", type=int, default=200, help="Answer length for the test answers")
     p.add_argument("--no-mask-prompt", action="store_true", help="Also train on the prompt tokens (book default)")
     p.add_argument("--out", default=None, help="Where to save the model (.pth)")
