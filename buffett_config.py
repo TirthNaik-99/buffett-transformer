@@ -53,6 +53,39 @@ def format_prompt(question, context=""):
     return text + f"\n\n{ANSWER_HEADER}\n"
 
 
+# Stock numbers are passed to the model as `context` in this exact layout.
+# The training data uses it, so the UI should build context with this function too.
+STOCK_FIELDS = [
+    ("name", "Company", "{}"),
+    ("sector", "Sector", "{}"),
+    ("roe", "Return on equity (5-yr avg)", "{:.0f}%"),
+    ("debt_to_equity", "Debt to equity", "{:.2f}"),
+    ("pe", "P/E ratio", "{:.1f}"),
+    ("gross_margin", "Gross margin", "{:.0f}%"),
+    ("earnings_growth", "Earnings growth (5-yr avg per year)", "{:.0f}%"),
+    ("fcf_margin", "Free cash flow margin", "{:.0f}%"),
+    ("notes", "Notes", "{}"),
+]
+
+
+def format_stock_context(stock):
+    """Turn a dict of stock metrics into context text. Missing keys are skipped.
+
+    Example:
+        format_stock_context({"name": "Coca-Cola", "roe": 40, "debt_to_equity": 1.6, "pe": 24})
+    """
+    lines = []
+    for key, label, fmt in STOCK_FIELDS:
+        value = stock.get(key)
+        if value is None or value == "":
+            continue
+        try:
+            lines.append(f"{label}: {fmt.format(value)}")
+        except (ValueError, TypeError):
+            lines.append(f"{label}: {value}")
+    return "\n".join(lines)
+
+
 def format_input(entry):
     """Prompt for one dataset entry: {"instruction", "input", "output"}."""
     return format_prompt(entry["instruction"], entry.get("input", ""))

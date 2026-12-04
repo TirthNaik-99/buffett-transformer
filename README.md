@@ -15,7 +15,8 @@ Warren Buffett explains them in his shareholder letters.
 | `buffett_config.py` | The Buffett prompt template and model sizes, shared by training and chat. |
 | `buffett_finetune.py` | Finetunes the model on our Buffett Q&A data and saves `buffett-gpt2-<size>.pth`. |
 | `buffett_chat.py` | Loads the trained model. `answer(question, context)` is what the UI calls. |
-| `data/buffett-sample.json` | 24 example Q&A pairs, written for this project, that show the data format. Replace with the full dataset. |
+| `build_dataset.py` | Builds the full dataset: downloads Berkshire's letters and drafts Q&A pairs with the OpenAI API. |
+| `data/buffett-sample.json` | 24 example Q&A pairs, written for this project, that show the data format. |
 | `tests/test_pipeline.py` | Checks that the model, data pipeline, training and chat all run. |
 
 ## Data format
@@ -30,9 +31,31 @@ A JSON list. `input` is optional context: a stock's numbers or a passage from a 
 ]
 ```
 
-Source material for the full dataset: the Berkshire Hathaway shareholder letters at
-https://www.berkshirehathaway.com/letters/letters.html (1977–2003 are web pages,
-2004 onward are PDFs). Aim for 500–2,000 pairs.
+## Build the dataset
+
+`build_dataset.py` downloads all 49 Berkshire documents (the shareholder letters 1977–2024
+and the Owner's Manual), splits them into ~950 passages, and asks an OpenAI model to write
+Q&A pairs from each one. It also writes ~400 pairs about made-up companies' stock numbers,
+so the model learns to judge the numbers the UI passes in. Weak pairs and duplicates are
+removed. Expect 3,000–5,000 pairs in `data/buffett-data.json`.
+
+```bash
+pip install -r requirements.txt
+read -s OPENAI_API_KEY && export OPENAI_API_KEY   # paste your key and press Enter; it is not shown
+python build_dataset.py --dry-run          # downloads and counts; free
+python build_dataset.py --limit-chunks 5   # small test, a few cents
+python build_dataset.py                    # full run, about 20-40 minutes
+```
+
+- Use another model with `--model <name>`; the default is `gpt-4o-mini`.
+- Results are cached in `data/raw/`. If the run stops, run it again and it picks up where it left off.
+- Extra sources (partnership letters, meeting transcripts, essays): drop `.txt`, `.pdf` or
+  `.html` files into `data/raw/extra/` and rerun.
+- Read a random sample of the output and delete bad pairs before training.
+- Never commit your API key.
+
+Stock numbers in `input` use the layout from `format_stock_context()` in
+`buffett_config.py`. The UI should build its context with the same function.
 
 ## Train in Google Colab
 

@@ -10,5 +10,11 @@ venv/
 gpt2/
 results/
 
+# Downloaded letters and API response cache (rebuilt by build_dataset.py)
+data/raw/
+
+# Secrets
+.env
+
 # macOS
 .DS_Store
