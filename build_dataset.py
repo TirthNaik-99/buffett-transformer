@@ -501,8 +501,86 @@ def make_profiles(count, seed=7):
                 values[key] = span
         ticker = "".join(rng.choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ") for _ in range(4))
         context = ratios_to_context(name=ticker, year=rng.randint(2015, 2025), values=values)
-        profiles.append({"context": context, "question": rng.choice(STOCK_QUESTIONS)})
+        profiles.append({"context": context, "question": rng.choice(STOCK_QUESTIONS),
+                         "name": ticker, "values": values})
     return profiles
+
+
+# Rule-based stock answers: built from the numbers by code, so every pass/fail statement
+# is correct. They teach the model to read the "Fails:" line instead of guessing.
+RULE_BASED_QUESTIONS = [
+    "Which of Buffett's rules does this company pass and which does it fail?",
+    "Summarize these financial ratios the way Buffett would.",
+    "Would Buffett invest in this company?",
+    "What are the weaknesses in these financials from Buffett's point of view?",
+    "How does this company score on Buffett's financial rules?",
+]
+STRENGTH_ORDER = ["gross_margin", "net_margin", "adjusted_debt_to_equity", "interest_margin",
+                  "cash_to_debt", "eps_growth", "capex_margin", "retained_earnings_growth",
+                  "sga_margin", "depreciation_margin", "tax_rate", "treasury_stock",
+                  "preferred_stock", "rnd_margin"]
+CORE_RULES = ("gross_margin", "net_margin", "adjusted_debt_to_equity")
+# Why a failed rule worries Buffett (the logic in RULES is written for a pass)
+FAIL_REASONS = {
+    "gross_margin": "A low gross margin suggests the company competes on price and has little pricing power.",
+    "sga_margin": "Heavy overhead suggests the company must work hard to win customers; wide-moat businesses usually don't.",
+    "rnd_margin": "Heavy R&D spending may be needed just to keep up, and it doesn't always create value for shareholders.",
+    "depreciation_margin": "The business must keep spending on assets that wear out just to stay competitive.",
+    "interest_margin": "A large share of operating income goes to interest, a sign the business depends on debt.",
+    "tax_rate": "Great businesses are usually profitable enough to pay the full tax rate, so a low rate deserves a closer look.",
+    "net_margin": "The company keeps too little of each sales dollar as profit.",
+    "eps_growth": "Earnings per share shrank, and Buffett looks for profits that grow year after year.",
+    "cash_to_debt": "Short-term debt is larger than cash, so the company leans on lenders.",
+    "adjusted_debt_to_equity": "The company relies heavily on debt rather than its own equity.",
+    "preferred_stock": "Preferred stock suggests the company needed extra outside funding.",
+    "retained_earnings_growth": "Retained earnings did not grow, so profits are not building up value.",
+    "treasury_stock": "The company is not buying back shares, which great companies often do with spare cash.",
+    "capex_margin": "The business needs heavy capital spending to produce its profits.",
+}
+
+
+def _join(items):
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def rule_based_answer(name, values):
+    from buffett_ratios import RULES_BY_KEY, check, format_value
+    passed = [k for k in STRENGTH_ORDER if check(k, values.get(k)) is True]
+    failed = [r[0] for r in RULES if check(r[0], values.get(r[0])) is False]
+    missing = [r[0] for r in RULES if check(r[0], values.get(r[0])) is None]
+    label = lambda k: RULES_BY_KEY[k][2]
+    describe = lambda k: f"{label(k)} {format_value(k, values.get(k))} (rule: {RULES_BY_KEY[k][4]})"
+    total = len(passed) + len(failed)
+    parts = [f"{name} passes {len(passed)} of {total} Buffett rules with data."]
+    parts.append(f"It fails {_join([label(k) for k in failed])}." if failed
+                 else "It passes every rule that has data.")
+    if passed:
+        top = passed[:3]
+        parts.append("Strengths: " + "; ".join(describe(k) for k in top) + ". "
+                     + RULES_BY_KEY[top[0]][7])
+    for k in failed[:3]:
+        parts.append(f"Weakness: {describe(k)} fails. {FAIL_REASONS[k]}")
+    if len(missing) >= 4:
+        parts.append("Several ratios are not available, which is common for banks and insurers; "
+                     "these rules fit that kind of business poorly.")
+    share = len(passed) / total if total else 0
+    if share >= 0.85 and not any(k in failed for k in CORE_RULES):
+        parts.append("Overall it looks like the kind of durable, profitable business Buffett favors, "
+                     "though he would still need a sensible price.")
+    elif share >= 0.6:
+        parts.append("Overall it is worth a closer look, but Buffett would want to understand "
+                     "the failed rules before getting interested.")
+    else:
+        parts.append("Overall it does not fit Buffett's criteria.")
+    return " ".join(parts)
+
+
+def rule_based_stock_pairs(count=400, seed=11):
+    rng = random.Random(seed)
+    return [{"instruction": rng.choice(RULE_BASED_QUESTIONS), "input": p["context"],
+             "output": rule_based_answer(p["name"], p["values"]),
+             "source": "rule-based stock summary"}
+            for p in make_profiles(count, seed=seed)]
 
 
 def principle_pairs(client, model, per_topic=10, workers=8, topics=None):
@@ -583,6 +661,7 @@ BANNED = re.compile(r"\b(the|this) (passage|excerpt|text)\b|\bas (mentioned|stat
 
 def is_letter_pair(entry):
     return entry["source"] not in ("core principle", "hand-written sample", "ratio guide",
+                                   "rule-based stock summary",
                                    "made-up stock profile")
 
 
@@ -600,7 +679,7 @@ def dedupe(entries, threshold=0.85):
     kept, seen_exact, token_sets = [], set(), []
     for e in entries:
         # Stock questions repeat on purpose; what makes them different is the context
-        is_stock = e["source"] == "made-up stock profile"
+        is_stock = e["source"] in ("made-up stock profile", "rule-based stock summary")
         key = normalize(e["instruction"] + (" " + e["input"] if is_stock else ""))
         if key in seen_exact:
             continue
@@ -701,6 +780,7 @@ def main(args):
     if args.stock_pairs:
         print(f"Generating {args.stock_pairs} stock-profile pairs")
         entries.extend(stock_pairs(client, args.model, args.stock_pairs, workers=args.workers))
+        entries.extend(rule_based_stock_pairs(min(400, args.stock_pairs)))
 
     raw_count = len(entries)
     random.Random(42).shuffle(entries)

@@ -158,3 +158,16 @@ def test_update_dataset_adds_summary_and_samples():
     assert stock["input"].splitlines()[1] == "Passes 1 of 2 Buffett rules with data. Fails: Net profit margin"
     assert changed == 1 and added == 1
     assert update(data, sample)[1:] == (0, 0)
+
+
+def test_rule_based_stock_answers_match_the_numbers():
+    pairs = bd.rule_based_stock_pairs(50)
+    assert len({p["input"] for p in pairs}) == 50
+    for p in pairs:
+        summary = p["input"].splitlines()[1]          # "Passes N of M ... Fails: a, b"
+        counts = summary.split(".")[0]                # "Passes N of M Buffett rules with data"
+        assert counts.replace("Passes", "passes") in p["output"]
+        fails = summary.split("Fails: ")[1]
+        for name in ([] if fails == "none" else fails.split(", ")):
+            assert name in p["output"].split("Strengths:")[0]
+        assert bd.keep(p)

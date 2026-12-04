@@ -2,6 +2,8 @@
 #   1. Stock-ratio contexts get the summary line that buffett_ratios.ratios_to_context()
 #      now puts second ("Passes 9 of 13 Buffett rules with data. Fails: ...").
 #   2. The hand-written pairs in data/buffett-sample.json are added if missing.
+#   3. 400 rule-based stock summaries (answers built from the numbers by code) are added
+#      if the dataset has none.
 # Safe to run more than once.
 #
 #   python update_dataset.py [--data data/buffett-data.json]
@@ -23,7 +25,7 @@ def add_summary(context):
     return "\n".join([lines[0], summary] + lines[1:-1])
 
 
-def update(data, sample):
+def update(data, sample, rule_based=()):
     changed = 0
     for e in data:
         if e.get("source") == "made-up stock profile":
@@ -34,6 +36,8 @@ def update(data, sample):
     added = [{"instruction": s["instruction"], "input": s.get("input", ""), "output": s["output"],
               "source": "hand-written sample"}
              for s in sample if s["instruction"].strip().lower() not in have]
+    if rule_based and not any(e.get("source") == "rule-based stock summary" for e in data):
+        added += list(rule_based)
     data = data + added
     if added:
         random.Random(44).shuffle(data)
@@ -49,7 +53,8 @@ if __name__ == "__main__":
         data = json.load(f)
     with open(args.sample, encoding="utf-8") as f:
         sample = json.load(f)
-    data, changed, added = update(data, sample)
+    from build_dataset import rule_based_stock_pairs
+    data, changed, added = update(data, sample, rule_based_stock_pairs(400))
     with open(args.data, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
-    print(f"{len(data)} pairs: {changed} stock contexts updated, {added} hand-written pairs added")
+    print(f"{len(data)} pairs: {changed} stock contexts updated, {added} pairs added")

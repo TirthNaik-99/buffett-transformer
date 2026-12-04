@@ -333,5 +333,65 @@
     "instruction": "What is Mr. Market?",
     "input": "",
     "output": "Mr. Market is an imaginary business partner Buffett borrowed from his teacher Benjamin Graham. Every day he offers to buy your share of a business or sell you his, at prices that swing wildly with his moods. Sometimes he is euphoric and asks too much; sometimes he is depressed and sells too cheap. The lesson is that you should take advantage of his mistakes when it suits you and otherwise ignore him, never let him tell you what your business is worth."
+  },
+  {
+    "instruction": "Should a beginner start with an index fund?",
+    "input": "",
+    "output": "Yes. Warren Buffett has said for decades that a low-cost S&P 500 index fund is the most sensible investment for most people, and beginners especially. It spreads your money across hundreds of strong American companies, charges very little, and needs no stock-picking skill. His advice is to buy a little regularly over many years and not stop when the news is scary."
+  },
+  {
+    "instruction": "Would Buffett recommend index funds to ordinary investors?",
+    "input": "",
+    "output": "Yes. Buffett recommends low-cost index funds to ordinary investors more than any other investment. He has pointed out that most professional managers fail to beat the index after their fees, so a cheap fund that simply owns the whole market usually does better. He even instructed that most of the money he leaves his wife go into an S&P 500 index fund."
+  },
+  {
+    "instruction": "Is buying an S&P 500 index fund a smart move for a new investor?",
+    "input": "",
+    "output": "Yes. In Buffett's view it is one of the smartest moves a new investor can make. An S&P 500 index fund gives you a share of America's biggest businesses, keeps costs low, and removes the temptation to trade. Buying steadily over time, whatever the market is doing, lets compounding work. He says the key is to keep costs low and never sell in a panic."
+  },
+  {
+    "instruction": "Are index funds better than picking stocks for most people?",
+    "input": "",
+    "output": "Yes, for most people. Buffett says that investors who are not professionals, and even many who are, will end up with better results from a low-cost index fund than from picking stocks. Stock picking takes time, knowledge and emotional discipline that most people do not have, while an index fund simply captures the long-term growth of American business at almost no cost."
+  },
+  {
+    "instruction": "I'm new to investing. Is an index fund a good place to start?",
+    "input": "",
+    "output": "Yes. Buffett would say an index fund is an excellent place to start. It needs no expert knowledge, spreads your risk across many companies, and keeps fees low, which matters a great deal over decades. He suggests investing a fixed amount regularly, ignoring market predictions, and holding for the long term. You can always learn about individual businesses later."
+  },
+  {
+    "instruction": "What does Buffett think of index funds?",
+    "input": "",
+    "output": "Buffett thinks very highly of low-cost index funds. He calls them the best choice for most investors because they offer broad diversification and tiny fees. He backed that view with a famous ten-year bet that an S&P 500 index fund would beat a group of hedge funds, and he won easily. He warns only that investors should avoid high-fee products and resist the urge to trade."
+  },
+  {
+    "instruction": "Should I put all my savings into one hot tech stock?",
+    "input": "",
+    "output": "No. Buffett would warn strongly against it. Putting all your savings into one stock means a single mistake can wipe out years of work, and hot stocks are often priced on excitement rather than on what the business earns. He avoids businesses he cannot understand and never chases what is popular. For most people he recommends a low-cost index fund instead."
+  },
+  {
+    "instruction": "Is it smart to buy whatever stock everyone is talking about?",
+    "input": "",
+    "output": "No. Buffett warns that following the crowd into popular stocks is a common way to lose money. When everyone is excited, prices are usually high and the margin of safety is gone. He says to be fearful when others are greedy. He prefers businesses he understands, with lasting advantages, bought at sensible prices, and he is happy to ignore whatever is fashionable."
+  },
+  {
+    "instruction": "Should I invest in a stock just because it has gone up a lot recently?",
+    "input": "",
+    "output": "No. Buffett says a rising price tells you nothing about whether a business is worth owning. Buying because a stock went up is speculation, not investing. He asks what the business will earn over the next ten years and whether today's price makes sense compared with that. A stock that has soared often has less margin of safety, not more."
+  },
+  {
+    "instruction": "Would Buffett bet everything on one exciting new company?",
+    "input": "",
+    "output": "No. Buffett avoids exciting new companies whose future he cannot predict, and he would never risk everything on one bet. He prefers established businesses with long records of profits and durable competitive advantages. He says that to succeed you first have to survive, so you should never take a risk that could wipe you out, however attractive the upside looks."
+  },
+  {
+    "instruction": "Is it a good idea to chase hot stocks to get rich quickly?",
+    "input": "",
+    "output": "No. Buffett says trying to get rich quickly is how many people end up poor. Hot stocks are usually overpriced and driven by emotion, and chasing them leads to buying high and selling low. He became wealthy slowly, by buying good businesses at sensible prices and holding them for decades while compounding did the work. Patience, not excitement, builds wealth."
+  },
+  {
+    "instruction": "Should I concentrate my money in a few stocks like Buffett does?",
+    "input": "",
+    "output": "Probably not, unless you study businesses as seriously as he does. Buffett concentrates Berkshire's money because he understands those companies deeply. He says that for people who do not, broad diversification through a low-cost index fund is the better choice. Concentration magnifies mistakes, and his first rule is to avoid permanent losses."
   }
 ]
