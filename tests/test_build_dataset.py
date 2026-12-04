@@ -132,3 +132,15 @@ def test_no_credits_stops_without_retrying():
 def test_daily_request_cap_is_fatal():
     assert bd.is_fatal(Exception("Rate limit reached for gpt-4o-mini on requests per day (RPD): Limit 50"))
     assert not bd.is_fatal(Exception("Rate limit reached for gpt-4o-mini on tokens per min (TPM)"))
+
+
+def test_principle_and_hand_written_pairs(tmp_path, monkeypatch):
+    monkeypatch.setattr(bd, "CACHE_DIR", str(tmp_path))
+    entries = bd.principle_pairs(FakeClient(), "fake-model", per_topic=3, workers=2,
+                                 topics=bd.PRINCIPLE_TOPICS[:4])
+    assert len(entries) == 3 * 4 and all(e["source"] == "core principle" for e in entries)
+    assert any("timing" in t or "time the" in t for t in bd.PRINCIPLE_TOPICS[:1])
+
+    samples = bd.hand_written_pairs()
+    assert len(samples) == 24 and not bd.is_letter_pair(samples[0])
+    assert bd.is_letter_pair({"source": "1987 shareholder letter"})

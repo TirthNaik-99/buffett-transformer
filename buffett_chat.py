@@ -40,7 +40,10 @@ class BuffettBot:
         self.model.eval()
         self.tokenizer = tiktoken.get_encoding("gpt2")
 
-    def answer(self, question, context="", max_new_tokens=200, temperature=0.7, top_k=40, seed=None):
+    # Low temperature: the model picks its most confident words, which keeps it from
+    # copying the wrong number out of the context or inventing details. Raise it
+    # (e.g. 0.7) for more varied, less careful answers.
+    def answer(self, question, context="", max_new_tokens=200, temperature=0.3, top_k=20, seed=None):
         if not question or not question.strip():
             return ""
         if seed is not None:

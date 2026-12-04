@@ -257,6 +257,66 @@ Answers are 60-150 words, in plain language. Refer to Buffett in the third perso
 
 Return JSON only: {{"pairs": [{{"question": "...", "answer": "..."}}]}}"""
 
+PRINCIPLE_SYSTEM = (
+    "You create training data for a small chatbot that explains Warren Buffett's "
+    "investing philosophy to beginners. Your answers state his well-known, long-held "
+    "views accurately and never contradict them."
+)
+
+PRINCIPLE_TEMPLATE = """Topic: {topic}
+
+Write {n} different question-answer pairs about Warren Buffett's view on this topic, the kind of thing a beginner investor or a student would ask a chatbot. Mix simple direct questions ("Should I ...?", "What does Buffett think about ...?", "Is it a good idea to ...?") with "why" and "how" questions. Vary the wording a lot.
+
+Rules:
+- Answers are 50-120 words, in plain language, and state Buffett's actual, well-documented view clearly in the first sentence (for example, that he advises against trying to time the market).
+- Explain the reasoning the way he does in his shareholder letters. Refer to Buffett in the third person.
+- No invented numbers, dates or quotes. Do not give personal financial advice; explain the principle.
+
+Return JSON only: {{"pairs": [{{"question": "...", "answer": "..."}}]}}"""
+
+PRINCIPLE_TOPICS = [
+    "trying to time the stock market",
+    "what to do when the stock market crashes or falls sharply",
+    "being fearful when others are greedy and greedy when others are fearful",
+    "economic moats and durable competitive advantages",
+    "margin of safety",
+    "intrinsic value and how to think about it",
+    "circle of competence",
+    "thinking of stocks as owning part of a business",
+    "Mr. Market and ignoring daily price swings",
+    "long-term holding and patience",
+    "when to sell a stock",
+    "diversification versus concentration",
+    "low-cost index funds for ordinary investors",
+    "investment fees and costs",
+    "day trading and frequent trading",
+    "borrowing money or using leverage to buy stocks",
+    "speculation versus investing",
+    "cryptocurrency and assets that produce nothing",
+    "gold as an investment",
+    "bonds, cash and inflation",
+    "holding cash and waiting for opportunities",
+    "buying a wonderful business at a fair price versus a fair business at a wonderful price",
+    "judging management quality and integrity",
+    "capital allocation by company managers",
+    "share buybacks",
+    "dividends versus reinvesting earnings",
+    "return on equity and high returns on capital",
+    "avoiding companies with a lot of debt",
+    "pricing power",
+    "predictable, consistent earnings",
+    "avoiding businesses he does not understand, such as fast-changing technology",
+    "IPOs, hot stocks and following the crowd",
+    "Wall Street forecasts and economic predictions",
+    "investor temperament and emotional discipline",
+    "compounding over time",
+    "reading annual reports and learning to invest",
+    "mistakes and learning from them",
+    "insurance float and why Berkshire likes insurance",
+    "why Berkshire keeps businesses for the long term after buying them",
+    "betting on America's long-term growth",
+]
+
 
 class FatalAPIError(Exception):
     """An error retrying cannot fix: no credits, bad key, or no access to the model."""
@@ -431,6 +491,32 @@ def make_profiles(count, seed=7):
     return profiles
 
 
+def principle_pairs(client, model, per_topic=10, workers=8, topics=None):
+    """Q&A pairs on Buffett's core principles: the basics people ask about first."""
+    def run(topic):
+        user = PRINCIPLE_TEMPLATE.format(topic=topic, n=per_topic)
+        raw = cached("principle", f"{model}|{user}",
+                     lambda: call_llm(client, model, PRINCIPLE_SYSTEM, user).get("pairs", []))
+        return [{"instruction": (p.get("question") or "").strip(), "input": "",
+                 "output": (p.get("answer") or "").strip(), "source": "core principle"}
+                for p in (raw if isinstance(raw, list) else []) if isinstance(p, dict)]
+
+    entries = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        for result in pool.map(run, topics or PRINCIPLE_TOPICS):
+            entries.extend(result)
+    return entries
+
+
+def hand_written_pairs(path=os.path.join(ROOT, "data", "buffett-sample.json")):
+    if not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    return [{"instruction": e["instruction"], "input": e.get("input", ""),
+             "output": e["output"], "source": "hand-written sample"} for e in data]
+
+
 def ratio_pairs(client, model, per_rule=15, overview=30):
     """Q&A pairs that explain each of Buffett's ratios, plus how to use them together."""
     jobs = []
@@ -481,6 +567,11 @@ def stock_pairs(client, model, count, batch_size=5, workers=8):
 BANNED = re.compile(r"\b(the|this) (passage|excerpt|text)\b|\bas (mentioned|stated) above\b|\bI'm an AI\b", re.I)
 
 
+def is_letter_pair(entry):
+    return entry["source"] not in ("core principle", "hand-written sample", "ratio guide",
+                                   "made-up stock profile")
+
+
 def keep(entry):
     q, a = entry["instruction"], entry["output"]
     q_words, a_words = len(q.split()), len(a.split())
@@ -519,6 +610,7 @@ def main(args):
     words = sum(len(c["text"].split()) for c in chunks)
     print(f"\n{len(docs)} documents -> {len(chunks)} passages ({words:,} words)")
     ratio_total = len(RULES) * args.ratio_pairs_per_rule + 30
+    print(f"Core-principle pairs: up to {len(PRINCIPLE_TOPICS) * args.principle_pairs_per_topic}")
     print(f"Planned: up to {len(chunks) * args.pairs_per_chunk:,} passage pairs + "
           f"{ratio_total} ratio-explainer pairs + {args.stock_pairs} stock-ratio pairs")
     est_in = int((words * 1.35) + len(chunks) * 450 + args.stock_pairs * 120)
@@ -562,6 +654,14 @@ def main(args):
             if done % 25 == 0 or done == len(futures):
                 print(f"  passages {done}/{len(futures)}, pairs so far {len(entries)}")
 
+    if args.principle_pairs_per_topic:
+        topics = PRINCIPLE_TOPICS[:2] if args.limit_chunks else PRINCIPLE_TOPICS
+        print(f"Generating core-principle pairs ({len(topics)} topics)")
+        entries.extend(principle_pairs(client, args.model, args.principle_pairs_per_topic,
+                                       args.workers, topics))
+
+    entries.extend(hand_written_pairs())
+
     if args.ratio_pairs_per_rule:
         print("Generating pairs that explain Buffett's financial ratios")
         entries.extend(ratio_pairs(client, args.model, args.ratio_pairs_per_rule,
@@ -573,9 +673,17 @@ def main(args):
 
     raw_count = len(entries)
     random.Random(42).shuffle(entries)
-    entries = dedupe([e for e in entries if keep(e)])
+    # Core principles, hand-written samples, ratio explainers and stock profiles go first:
+    # dedupe then drops the overlapping letter question, and the size cap trims only
+    # letter pairs, which are the most plentiful.
+    priority = [e for e in entries if not is_letter_pair(e)]
+    letters = [e for e in entries if is_letter_pair(e)]
+    entries = dedupe([e for e in priority + letters if keep(e)])
     if args.max_pairs and len(entries) > args.max_pairs:
-        entries = entries[:args.max_pairs]
+        keep_priority = [e for e in entries if not is_letter_pair(e)]
+        keep_letters = [e for e in entries if is_letter_pair(e)]
+        entries = keep_priority + keep_letters[:max(0, args.max_pairs - len(keep_priority))]
+    random.Random(43).shuffle(entries)
 
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(entries, f, indent=2, ensure_ascii=False)
@@ -583,8 +691,9 @@ def main(args):
     with_context = sum(1 for e in entries if e["input"])
     stock = sum(1 for e in entries if e["source"] == "made-up stock profile")
     ratio = sum(1 for e in entries if e["source"] == "ratio guide")
+    core = sum(1 for e in entries if e["source"] in ("core principle", "hand-written sample"))
     print(f"\nKept {len(entries):,} of {raw_count:,} generated pairs "
-          f"({with_context:,} with context, {stock:,} stock-ratio profiles, {ratio:,} ratio explainers)")
+          f"({with_context:,} with context, {stock:,} stock-ratio profiles, {ratio:,} ratio explainers, {core:,} core principles)")
     print(f"Saved to {args.out}")
     print("Next: read a random sample and delete bad pairs, then train with buffett_finetune.py")
 
@@ -598,7 +707,9 @@ def parse_args(argv=None):
     p.add_argument("--stock-pairs", type=int, default=400, help="Pairs about made-up stock profiles")
     p.add_argument("--ratio-pairs-per-rule", type=int, default=15,
                    help="Pairs explaining each of the 14 financial ratios")
-    p.add_argument("--max-pairs", type=int, default=5000, help="Cap on the final dataset size")
+    p.add_argument("--principle-pairs-per-topic", type=int, default=10,
+                   help="Pairs on each of the 40 core Buffett principles (timing, moats, index funds...)")
+    p.add_argument("--max-pairs", type=int, default=5500, help="Cap on the final dataset size")
     p.add_argument("--workers", type=int, default=8, help="Parallel API requests")
     p.add_argument("--max-letters", type=int, default=None, help="Only use the first N documents")
     p.add_argument("--limit-chunks", type=int, default=None, help="Small paid test on N random passages")
