@@ -78,8 +78,9 @@ Runtime → Change runtime type → **T4 GPU**, then:
 
 - Outputs: `buffett-gpt2-355M.pth` (the model), `results/loss-plot.png`, and
   `results/test-responses.json` (the model's answers to held-out questions next to the real answers).
-- Core-principle, ratio-guide and hand-written pairs are shown 3 times each in training
-  (`--upsample 3`, the default), since they are only ~12% of the data. `--upsample 1` turns it off.
+- Core-principle and ratio-guide pairs are shown 3 times each in training and hand-written
+  pairs 6 times (`--upsample 3`, the default), since they are only ~12% of the data.
+  `--upsample 1` turns it off.
 - Stop adding epochs when the validation loss in the plot starts going up.
 - Out of GPU memory: add `--batch-size 2`, or use `--model 124M`. Keep `--max-length` at 768
   if you can; stock-ratio examples are about 600 tokens long.

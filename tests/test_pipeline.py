@@ -63,11 +63,12 @@ def test_collate_masks_prompt_and_padding():
 def test_upsample_repeats_only_core_pairs():
     data = [{"instruction": "q1", "output": "a", "source": "core principle"},
             {"instruction": "q2", "output": "a", "source": "Berkshire letter 1990"},
-            {"instruction": "q3", "output": "a", "source": "ratio guide"}]
+            {"instruction": "q3", "output": "a", "source": "ratio guide"},
+            {"instruction": "q4", "output": "a", "source": "hand-written sample"}]
     out = upsample(data, 3)
-    counts = {q: sum(e["instruction"] == q for e in out) for q in ("q1", "q2", "q3")}
-    assert counts == {"q1": 3, "q2": 1, "q3": 3}
-    assert len(upsample(data, 1)) == 3
+    counts = {q: sum(e["instruction"] == q for e in out) for q in ("q1", "q2", "q3", "q4")}
+    assert counts == {"q1": 3, "q2": 1, "q3": 3, "q4": 6}
+    assert len(upsample(data, 1)) == 4
 
 
 def test_test_mode_training_and_chat(tmp_path):

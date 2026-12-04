@@ -117,11 +117,17 @@ UPSAMPLE_SOURCES = ("core principle", "ratio guide", "hand-written sample")
 
 
 def upsample(train_data, times):
-    """Repeat the core-rule pairs `times` times in total (training split only)."""
+    """Repeat the core-rule pairs `times` times in total (training split only).
+
+    Hand-written pairs, written to fix specific wrong answers, are repeated twice as often.
+    """
     if times <= 1:
         return list(train_data)
-    extra = [e for e in train_data if e.get("source") in UPSAMPLE_SOURCES]
-    data = list(train_data) + extra * (times - 1)
+    data = list(train_data)
+    for e in train_data:
+        if e.get("source") in UPSAMPLE_SOURCES:
+            copies = times * 2 if e.get("source") == "hand-written sample" else times
+            data.extend([e] * (copies - 1))
     random.Random(7).shuffle(data)
     return data
 
@@ -252,7 +258,7 @@ def parse_args(argv=None):
     p.add_argument("--eval-freq", type=int, default=50, help="Print train/val loss every N steps")
     p.add_argument("--test-answers", type=int, default=30, help="How many test questions to answer at the end")
     p.add_argument("--upsample", type=int, default=3,
-                   help="Show core-principle, ratio-guide and hand-written pairs this many times (1 = off)")
+                   help="Show core-principle and ratio-guide pairs this many times, hand-written pairs twice that (1 = off)")
     p.add_argument("--no-mask-prompt", action="store_true", help="Also train on the prompt tokens (book default)")
     p.add_argument("--out", default=None, help="Where to save the model (.pth)")
     p.add_argument("--results-dir", default="results")
