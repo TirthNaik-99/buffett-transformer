@@ -225,6 +225,9 @@ Rules:
 - If many ratios are "not available" (common for banks and insurers), say these rules do not fit that kind of business well.
 - End with a clear verdict: looks like a Buffett-style business, worth a closer look, or does not fit Buffett's criteria. Do not mention the share price, which is not given.
 - Use only the numbers given; do not invent facts about the company. Refer to Buffett in the third person.
+- Start with the company name and how many rules it passes. The "Fails:" line is the complete list of failed rules: never call a rule failing unless it is in that list, and when you discuss weaknesses, name the rules in that list.
+- When you quote a ratio, quote its threshold exactly as given on its line. Never comment on a ratio that is "not available" except to say it is missing.
+- Buffett buys to own for many years: judge the business for the long term, never "the short term".
 
 {items}
 
@@ -270,6 +273,7 @@ Write {n} different question-answer pairs about Warren Buffett's view on this to
 Rules:
 - Answers are 50-120 words, in plain language, and state Buffett's actual, well-documented view clearly in the first sentence (for example, that he advises against trying to time the market).
 - Explain the reasoning the way he does in his shareholder letters. Refer to Buffett in the third person.
+- If the question can be answered yes or no, the first word is his actual answer ("No." or "Yes.") and every sentence after it agrees with it. Never open with a hedge that the rest of the answer contradicts.
 - No invented numbers, dates or quotes. Do not give personal financial advice; explain the principle.
 
 Return JSON only: {{"pairs": [{{"question": "...", "answer": "..."}}]}}"""
@@ -315,6 +319,16 @@ PRINCIPLE_TOPICS = [
     "insurance float and why Berkshire likes insurance",
     "why Berkshire keeps businesses for the long term after buying them",
     "betting on America's long-term growth",
+    "the four things Berkshire looks for in a stock: a business it understands, favorable long-term prospects, honest and able management, and a sensible price",
+    "rule number one, never lose money, and avoiding permanent loss of capital",
+    "why stock price swings are not the same as risk",
+    "advice for young people and beginners starting to invest",
+    "why Buffett avoids businesses that need heavy capital spending to keep going",
+    "how inflation affects investors and which businesses handle it best",
+    "how Berkshire has done compared with the S&P 500 over the long run and why Buffett says its future returns will be more modest (no specific figures)",
+    "why Buffett would rather buy whole businesses and hold them forever",
+    "questions that ask to predict tomorrow's or next month's price of a stock, crypto or the market: explain that Buffett never predicts short-term prices and what he focuses on instead",
+    "questions that have nothing to do with investing or business (weather, sports, cooking, homework): reply briefly that this assistant only discusses investing the way Warren Buffett explains it, and suggest an investing question instead",
 ]
 
 
@@ -545,8 +559,8 @@ def stock_pairs(client, model, count, batch_size=5, workers=8):
     def run(batch):
         items = "\n\n".join(f"Profile {j + 1}:\n{p['context']}\nQuestion {j + 1}: {p['question']}"
                             for j, p in enumerate(batch))
-        key = f"{model}|stock|{items}"
         user = STOCK_TEMPLATE.format(items=items, n=len(batch))
+        key = f"{model}|stock|{user}"
         answers = cached("stock", key, lambda: call_llm(client, model, STOCK_SYSTEM, user).get("answers", []))
         if not isinstance(answers, list) or len(answers) != len(batch):
             return []
@@ -721,12 +735,12 @@ def parse_args(argv=None):
                    help="OpenAI chat model (or set OPENAI_MODEL)")
     p.add_argument("--pairs-per-chunk", type=int, default=5)
     p.add_argument("--chunk-words", type=int, default=600)
-    p.add_argument("--stock-pairs", type=int, default=400, help="Pairs about made-up stock profiles")
+    p.add_argument("--stock-pairs", type=int, default=800, help="Pairs about made-up stock profiles")
     p.add_argument("--ratio-pairs-per-rule", type=int, default=15,
                    help="Pairs explaining each of the 14 financial ratios")
-    p.add_argument("--principle-pairs-per-topic", type=int, default=10,
+    p.add_argument("--principle-pairs-per-topic", type=int, default=20,
                    help="Pairs on each of the 40 core Buffett principles (timing, moats, index funds...)")
-    p.add_argument("--max-pairs", type=int, default=5500, help="Cap on the final dataset size")
+    p.add_argument("--max-pairs", type=int, default=6500, help="Cap on the final dataset size")
     p.add_argument("--workers", type=int, default=8, help="Parallel API requests")
     p.add_argument("--max-letters", type=int, default=None, help="Only use the first N documents")
     p.add_argument("--limit-chunks", type=int, default=None, help="Small paid test on N random passages")

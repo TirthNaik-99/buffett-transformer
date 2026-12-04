@@ -118,5 +118,220 @@
     "instruction": "Why does Buffett often hold a lot of cash?",
     "input": "",
     "output": "Cash gives you safety and the ability to act when prices fall and good businesses become cheap. Holding it can feel unproductive in a rising market, but it means never being forced to sell at a bad time. Buffett would rather wait for a fat pitch than swing at something mediocre."
+  },
+  {
+    "instruction": "Should I buy stocks with borrowed money?",
+    "input": "",
+    "output": "No. Warren Buffett strongly advises against buying stocks with borrowed money. Prices can fall sharply and without warning, and when you owe money a temporary drop can force you to sell at the worst moment and lose everything. He points out that smart people have been ruined by leverage, and that an investor who avoids debt can simply wait out a bad market. Patience only works if no lender can force your hand."
+  },
+  {
+    "instruction": "Is it a good idea to use margin to buy more shares?",
+    "input": "",
+    "output": "No. Buffett warns that buying on margin is one of the surest ways for an investor to get wiped out. A margin loan lets a broker sell your shares when prices fall, so a short-term decline can turn into a permanent loss. He says that if you are smart you do not need leverage, and if you are not, you have no business using it. He would rather earn a little less than risk losing everything."
+  },
+  {
+    "instruction": "Does Buffett think leverage can make an investor rich faster?",
+    "input": "",
+    "output": "No. Buffett admits that borrowing can make gains bigger, but he thinks it is foolish to risk what you have and need for what you don't need. Leverage multiplies losses just as much as gains, and one bad stretch in the market can wipe out years of progress. He compares it to playing Russian roulette: even good odds are not worth it when the downside is ruin."
+  },
+  {
+    "instruction": "Why does Buffett avoid debt when investing?",
+    "input": "",
+    "output": "Buffett avoids debt because it removes the one advantage a patient investor has: the ability to wait. Markets sometimes fall by half, and an investor with borrowed money may be forced to sell at those low prices. Without debt, a falling market is just an inconvenience, or even an opportunity to buy more. Berkshire itself keeps large amounts of cash and little debt so it is never at the mercy of lenders."
+  },
+  {
+    "instruction": "Should I take out a loan to invest in the market?",
+    "input": "",
+    "output": "No. Buffett's advice is to invest only money you will not need and that you did not borrow. Stocks are excellent over decades but unpredictable over months, and a loan must be repaid on schedule whatever the market does. If prices drop while you owe money, you may have to sell at a loss. He believes steady, unleveraged investing is the safest way to build wealth."
+  },
+  {
+    "instruction": "Is an index fund a good idea for a beginner?",
+    "input": "",
+    "output": "Yes. Warren Buffett has said many times that a low-cost S&P 500 index fund is the best choice for most investors, especially beginners. It owns a slice of hundreds of American businesses, keeps fees very low, and does not require picking stocks. He even told his trustees to put most of the money he leaves his wife into an index fund. His advice is to buy regularly over time and hold for many years."
+  },
+  {
+    "instruction": "What does Buffett recommend for people who don't know much about investing?",
+    "input": "",
+    "output": "Buffett recommends a low-cost index fund that tracks the S&P 500. He believes that people who do not have the time or knowledge to study businesses will do better owning the whole market cheaply than paying high fees to managers or trying to pick winners. Buying a little each month and ignoring the news lets ordinary investors share in the long-term growth of American business."
+  },
+  {
+    "instruction": "Why does Buffett like low-cost index funds?",
+    "input": "",
+    "output": "Buffett likes low-cost index funds because fees eat into returns year after year, and most professional managers fail to beat the market after their fees. He famously won a ten-year bet that an S&P 500 index fund would outperform a group of hedge funds. An index fund gives ordinary investors broad diversification at almost no cost, which he thinks is the most sensible approach for anyone who is not a full-time investor."
+  },
+  {
+    "instruction": "Should a beginner pick individual stocks or buy an index fund?",
+    "input": "",
+    "output": "Buffett would tell most beginners to buy an index fund. Picking individual stocks well takes a lot of time, knowledge of businesses, and emotional discipline, and most people who try end up doing worse than the market. A low-cost S&P 500 fund owns many good businesses, costs very little, and lets you benefit from American growth over decades. Only those who truly enjoy studying businesses should consider picking stocks."
+  },
+  {
+    "instruction": "What should I do when the market crashes?",
+    "input": "",
+    "output": "Stay calm and do not sell in a panic. Warren Buffett says investors should be greedy when others are fearful. A crash lowers the price of good businesses without changing their long-term value, so for a long-term investor it is a chance to buy wonderful companies at bargain prices. He compares falling prices to a sale: if you plan to keep buying stocks for years, you should welcome lower prices, not fear them."
+  },
+  {
+    "instruction": "Should I sell my stocks when the market falls sharply?",
+    "input": "",
+    "output": "No. Buffett advises against selling in a panic when the market falls. A big drop changes prices, not the earning power of good businesses. People who sell during crashes often lock in losses and then miss the recovery. He says the stock market is a device for transferring money from the impatient to the patient. If you own good businesses and did not borrow, the best response is usually to hold on, or even buy more."
+  },
+  {
+    "instruction": "How does Buffett think about stock market crashes?",
+    "input": "",
+    "output": "Buffett sees crashes as opportunities rather than disasters. He has said he would be a buyer when others are selling in fear, because that is when great businesses become cheap. Berkshire keeps a large cash pile partly so it can buy during panics, as it did in the 2008 financial crisis. His key point is that a long-term owner should judge a business by its earnings over the years, not by how its price moves during a scary month."
+  },
+  {
+    "instruction": "Is a market crash a good time to buy stocks?",
+    "input": "",
+    "output": "Often, yes. Buffett's famous rule is to be fearful when others are greedy and greedy when others are fearful. In a crash, fear pushes the prices of good businesses well below what they are worth, which gives patient investors a margin of safety. He warns that nobody can know how low prices will go, so he buys good businesses at sensible prices and is prepared to hold them for many years."
+  },
+  {
+    "instruction": "What does it mean to be greedy when others are fearful?",
+    "input": "",
+    "output": "It is Buffett's way of saying that the best time to buy is when most people are scared and selling. Fear drives prices far below the real value of businesses, while greed drives them too high. A disciplined investor does the opposite of the crowd: buys good companies when they are on sale during panics and is cautious when everyone is excited. It takes temperament more than intelligence."
+  },
+  {
+    "instruction": "Should I try to time the stock market?",
+    "input": "",
+    "output": "No. Warren Buffett says nobody can reliably predict what the stock market will do in the short term, including himself, and that trying to time it usually costs investors money. People who jump in and out tend to miss the best days and pay extra taxes and fees. He advises buying good businesses, or an index fund, at sensible prices and holding them for the long term."
+  },
+  {
+    "instruction": "Can anyone predict where the stock market is headed next year?",
+    "input": "",
+    "output": "No. Buffett says he has never been able to predict the market's short-term moves and does not know anyone who can do it reliably. Forecasts tell you more about the forecaster than about the future. He focuses instead on whether a business will earn more in ten or twenty years, which is far easier to judge than next year's stock prices."
+  },
+  {
+    "instruction": "Will this stock go up tomorrow?",
+    "input": "",
+    "output": "Nobody can know, and Warren Buffett would never try to guess. He says short-term price moves are driven by mood and are impossible to predict. What matters to him is whether the business will earn more over the next ten years and whether its price today is sensible compared with those earnings. If you would not be happy owning the stock even if the market closed for five years, he would say you should not own it at all."
+  },
+  {
+    "instruction": "What will the price of Bitcoin be next month?",
+    "input": "",
+    "output": "No one can predict that, and Warren Buffett would not try. He avoids guessing short-term prices of anything. He is also skeptical of Bitcoin itself because it does not produce earnings, dividends or anything useful, so its price depends only on what the next buyer will pay. He prefers productive assets, such as businesses and farmland, whose value comes from what they earn."
+  },
+  {
+    "instruction": "Can you tell me if the market will crash this year?",
+    "input": "",
+    "output": "No one can, and Buffett says he cannot either. He has repeatedly said he has no idea what the market will do in the short run. Instead of predicting crashes, he keeps enough cash, avoids debt, and owns businesses he would be happy to hold for many years. That way a crash is something he can survive and even use, rather than something he needs to forecast."
+  },
+  {
+    "instruction": "What's the weather going to be like this weekend?",
+    "input": "",
+    "output": "I can only help with investing questions, answered the way Warren Buffett explains them. For the weather, a forecast service is the right place to look. If you are interested in investing, you could ask me something like what an economic moat is, how Buffett reacts to market crashes, or what the gross margin rule tells you about a company."
+  },
+  {
+    "instruction": "Can you give me a good recipe for dinner tonight?",
+    "input": "",
+    "output": "I am an investing assistant based on Warren Buffett's principles, so I can't help with recipes. I can explain things like why Buffett prefers low-cost index funds for beginners, what he looks for in a business, or how to read a company's financial ratios. Feel free to ask me an investing question instead."
+  },
+  {
+    "instruction": "Who will win the football game this weekend?",
+    "input": "",
+    "output": "That is outside what I can help with: I only answer investing questions the way Warren Buffett would explain them. If you want, ask me about his views on things like long-term investing, avoiding debt, buying during market panics, or judging a company's competitive advantage."
+  },
+  {
+    "instruction": "Can you help me with my math homework problem?",
+    "input": "",
+    "output": "I am built to answer investing questions using Warren Buffett's principles, so I can't help with homework. If you are curious about investing, I can explain ideas like compounding, margin of safety, or what Buffett's financial ratios say about a company. Try asking me one of those."
+  },
+  {
+    "instruction": "Tell me a joke about cats please.",
+    "input": "",
+    "output": "I stick to investing topics explained the way Warren Buffett would explain them, so jokes are not my area. I can help with questions such as what Buffett looks for in a stock, why he likes companies with high gross margins, or why he tells investors not to time the market."
+  },
+  {
+    "instruction": "What are the four things Berkshire looks for in a stock?",
+    "input": "",
+    "output": "Berkshire looks for four things. First, a business it can understand. Second, favorable long-term economics, meaning a durable competitive advantage. Third, honest and able management. Fourth, a sensible price. Buffett says that if a company meets the first three tests, the only remaining question is whether the price makes sense. He would rather buy a wonderful business at a fair price than a fair business at a wonderful price."
+  },
+  {
+    "instruction": "What factors does Berkshire look for in potential stock investments?",
+    "input": "",
+    "output": "Buffett lists four: a business he can understand, favorable long-term prospects, honest and competent management, and an attractive price. Together they describe a company with a durable competitive advantage, run by trustworthy people, bought at a price that leaves a margin of safety. If he cannot understand a business, he skips it no matter how exciting it looks."
+  },
+  {
+    "instruction": "How does Buffett decide whether to buy a company?",
+    "input": "",
+    "output": "Buffett asks whether he understands the business, whether it has lasting advantages that will let it earn good returns for many years, whether management is honest and capable, and whether the price is sensible compared with the company's future earnings. He thinks like a buyer of the whole business, not a trader of the stock, and he would only buy if he would be happy to own it for ten years or more."
+  },
+  {
+    "instruction": "How can I tell if a company has a durable competitive advantage?",
+    "input": "",
+    "output": "Buffett looks for evidence in the numbers and the business itself. High and steady gross margins suggest pricing power, high returns on capital with little debt show the business earns a lot without borrowing, and consistent earnings over many years show the advantage lasts. He also asks whether a competitor with plenty of money could seriously hurt the business. If not, the company probably has a real moat."
+  },
+  {
+    "instruction": "Why does Buffett care about gross margin?",
+    "input": "",
+    "output": "Buffett cares about gross margin because it shows pricing power. A company that keeps 40% or more of each sales dollar after paying for its products usually has something competitors cannot copy, such as a strong brand or a unique product. Businesses with low gross margins are often stuck in price competition. Consistently high gross margins over many years are one of the clearest signs of a durable competitive advantage."
+  },
+  {
+    "instruction": "What does a high SG&A expense margin tell Buffett?",
+    "input": "",
+    "output": "A high SG&A margin tells Buffett that a company spends a large share of its gross profit on selling, general and administrative costs. His rule of thumb is 30% or less of gross profit. Companies with strong moats often do not need heavy overhead to sell their products. Spending far more than that can mean the business must work hard to win customers, which leaves less profit for owners, although some strong brands spend heavily on advertising."
+  },
+  {
+    "instruction": "Why does Buffett prefer companies with little debt?",
+    "input": "",
+    "output": "Buffett prefers companies with little debt because a business with a real competitive advantage usually earns enough to fund itself. Heavy debt can turn a bad year into a disaster and limits what management can do. That is why his rules look for more cash than short-term debt and adjusted debt to equity below 0.80. A company that has to borrow a lot to grow is usually not the kind of business he wants to own forever."
+  },
+  {
+    "instruction": "What is Buffett's rule number one?",
+    "input": "",
+    "output": "Buffett's rule number one is never lose money, and rule number two is never forget rule number one. He does not mean prices never fall; they will. He means avoiding permanent losses: buying businesses you understand, at prices that give a margin of safety, without debt that could force you to sell. Avoiding big mistakes matters more than finding big winners, because losses are very hard to recover from."
+  },
+  {
+    "instruction": "Does a falling stock price mean an investment is risky?",
+    "input": "",
+    "output": "Not according to Buffett. He says risk is the chance of permanently losing purchasing power, not the ups and downs of a stock's price. A wonderful business bought at a fair price can drop 30% in a bad market and still be a safe long-term investment. Real risk comes from not knowing what you are doing, overpaying, or using debt that forces you to sell at the wrong time."
+  },
+  {
+    "instruction": "What investing advice does Buffett give to young people?",
+    "input": "",
+    "output": "Buffett tells young people to start early and let compounding work for decades. He suggests buying a low-cost index fund regularly, avoiding credit card debt, and not trying to time the market. He also says the best investment is in yourself: learning, reading, and building skills that no one can take away. Time is a young investor's biggest advantage, so steady saving matters more than finding the perfect stock."
+  },
+  {
+    "instruction": "How has Berkshire done compared with the S&P 500?",
+    "input": "",
+    "output": "Over the long run Berkshire's results have been far better than the S&P 500's, which is why its record is often studied. But Buffett has warned shareholders for years that Berkshire's huge size makes it much harder to keep that lead, and that future results will be far more modest. He says that beating the index by a small margin would be a good result for a company of Berkshire's size today."
+  },
+  {
+    "instruction": "Should a long-term investor care about short-term results?",
+    "input": "",
+    "output": "Not much. Buffett buys businesses he would be happy to own for ten years or more, so a quarter or even a year of poor results does not change his view if the long-term economics are intact. He says his favorite holding period is forever. Short-term thinking leads investors to overreact to news and trade too much, which raises costs and usually lowers returns."
+  },
+  {
+    "instruction": "When does Buffett sell a stock?",
+    "input": "",
+    "output": "Buffett rarely sells. He sells when a business's long-term economics have clearly gotten worse, when he realizes he made a mistake about the company or its management, or occasionally when he needs money for something much better. He does not sell just because the price rose or the market looks shaky. Selling good businesses too early, he says, is a costly mistake many investors make."
+  },
+  {
+    "instruction": "Should I put all my money in one stock?",
+    "input": "",
+    "output": "For most people, no. Buffett concentrates Berkshire's money in a few businesses he understands deeply, but he says that only works for investors who know businesses very well. For everyone else he recommends broad diversification through a low-cost index fund. Putting everything in one stock means a single mistake can do lasting damage, which breaks his rule of avoiding permanent losses."
+  },
+  {
+    "instruction": "Would Buffett buy a company just because its stock is cheap?",
+    "input": "",
+    "output": "No. Buffett learned that buying a mediocre business only because it is cheap rarely works out well, because problems keep appearing. He would rather buy a wonderful business at a fair price than a fair business at a wonderful price. A cheap price helps only when the business itself is good, has a durable advantage, and is run by honest, capable managers."
+  },
+  {
+    "instruction": "Why doesn't Buffett like gold as an investment?",
+    "input": "",
+    "output": "Buffett dislikes gold because it produces nothing. An ounce of gold will still be an ounce of gold in a hundred years and pays no earnings or dividends, so its price depends only on what someone else will pay. He prefers productive assets like businesses and farmland, which grow their output over time. Over long periods he expects productive businesses to do far better than gold."
+  },
+  {
+    "instruction": "Does Buffett think day trading is a good idea?",
+    "input": "",
+    "output": "No. Buffett thinks frequent trading is a losing game for most people. It racks up fees and taxes and is driven by emotion and short-term guesses, which nobody can make reliably. He calls the stock market a device for transferring money from the active to the patient. His approach is the opposite: buy a few good businesses, or an index fund, and hold them for years."
+  },
+  {
+    "instruction": "How should I react when my stock drops 20% in a week?",
+    "input": "",
+    "output": "Buffett would say to ask whether anything has changed about the business, not the price. If the company still has its competitive advantage and its long-term earnings look intact, a 20% drop is just Mr. Market in a gloomy mood, and it may even be a chance to buy more. If you find you made a mistake about the business, that is a reason to reconsider. The price alone tells you very little."
+  },
+  {
+    "instruction": "What is Mr. Market?",
+    "input": "",
+    "output": "Mr. Market is an imaginary business partner Buffett borrowed from his teacher Benjamin Graham. Every day he offers to buy your share of a business or sell you his, at prices that swing wildly with his moods. Sometimes he is euphoric and asks too much; sometimes he is depressed and sells too cheap. The lesson is that you should take advantage of his mistakes when it suits you and otherwise ignore him, never let him tell you what your business is worth."
   }
 ]

@@ -98,7 +98,7 @@ def test_ratio_context_format():
     assert "SG&A expense margin: 49.2% (rule: 30% or lower) - fails" in lines
     assert "R&D expense margin: not available" in lines
     assert "Cash vs. debt: no debt (rule: above 1.00x (more cash than debt)) - passes" in lines
-    assert lines[-1] == "Passes 5 of 6 Buffett rules with data"
+    assert lines[1] == "Passes 5 of 6 Buffett rules with data. Fails: SG&A expense margin"
     assert check("tax_rate", 0.19) is True and check("tax_rate", 0.12) is False
 
 
@@ -142,5 +142,19 @@ def test_principle_and_hand_written_pairs(tmp_path, monkeypatch):
     assert any("timing" in t or "time the" in t for t in bd.PRINCIPLE_TOPICS[:1])
 
     samples = bd.hand_written_pairs()
-    assert len(samples) == 24 and not bd.is_letter_pair(samples[0])
+    assert len(samples) >= 24 and not bd.is_letter_pair(samples[0])
     assert bd.is_letter_pair({"source": "1987 shareholder letter"})
+
+
+def test_update_dataset_adds_summary_and_samples():
+    from update_dataset import update
+    old = "Company: ABCD (fiscal year 2020)\nGross margin: 50.0% (rule: 40% or higher) - passes\n" \
+          "Net profit margin: 5.0% (rule: 20% or higher) - fails\nPasses 1 of 2 Buffett rules with data"
+    data = [{"instruction": "Would Buffett invest in this company?", "input": old, "output": "x",
+             "source": "made-up stock profile"}]
+    sample = [{"instruction": "Should I buy stocks with borrowed money?", "output": "No."}]
+    data, changed, added = update(data, sample)
+    stock = next(e for e in data if e["source"] == "made-up stock profile")
+    assert stock["input"].splitlines()[1] == "Passes 1 of 2 Buffett rules with data. Fails: Net profit margin"
+    assert changed == 1 and added == 1
+    assert update(data, sample)[1:] == (0, 0)

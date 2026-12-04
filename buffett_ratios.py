@@ -106,7 +106,7 @@ def ratios_to_context(result=None, *, name=None, year=None, values=None):
     if result is not None:
         name, year, values = result["symbol"], result["year"], result["latest"]
     header = f"Company: {name}" + (f" (fiscal year {year})" if year else "")
-    lines, passed, available = [header], 0, 0
+    lines, passed, available, failed = [], 0, 0, []
     for key, _, label, _, rule_text, _, _, _ in RULES:
         value = values.get(key)
         ok = check(key, value)
@@ -115,9 +115,14 @@ def ratios_to_context(result=None, *, name=None, year=None, values=None):
             continue
         available += 1
         passed += ok
+        if not ok:
+            failed.append(label)
         lines.append(f"{label}: {format_value(key, value)} (rule: {rule_text}) - {'passes' if ok else 'fails'}")
-    lines.append(f"Passes {passed} of {available} Buffett rules with data")
-    return "\n".join(lines)
+    # The summary goes first: a small model copies it far more reliably than it can
+    # work out the pass/fail list from fourteen lines on its own.
+    summary = (f"Passes {passed} of {available} Buffett rules with data. "
+               f"Fails: {', '.join(failed) if failed else 'none'}")
+    return "\n".join([header, summary] + lines)
 
 
 #####################################

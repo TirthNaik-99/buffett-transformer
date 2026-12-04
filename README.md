@@ -17,7 +17,8 @@ Warren Buffett explains them in his shareholder letters.
 | `buffett_chat.py` | Loads the trained model. `answer(question, context)` is what the UI calls. |
 | `buffett_ratios.py` | Buffett's 14 financial-statement rules of thumb from the course assignment, computed from yfinance for any ticker, plus the context text the chatbot reads. |
 | `build_dataset.py` | Builds the full dataset: downloads Berkshire's letters and drafts Q&A pairs with the OpenAI API. |
-| `data/buffett-sample.json` | 24 example Q&A pairs, written for this project, that show the data format. |
+| `data/buffett-sample.json` | 67 hand-written Q&A pairs on Buffett's core rules; also show the data format. |
+| `update_dataset.py` | Updates an existing dataset with the newest hand-written pairs and stock-context format, no API needed. |
 | `tests/test_pipeline.py` | Checks that the model, data pipeline, training and chat all run. |
 
 ## Data format
@@ -53,6 +54,8 @@ python build_dataset.py                    # full run, about 20-40 minutes
 - Results are cached in `data/raw/`. If the run stops, run it again and it picks up where it left off.
 - Extra sources (partnership letters, meeting transcripts, essays): drop `.txt`, `.pdf` or
   `.html` files into `data/raw/extra/` and rerun.
+- `python update_dataset.py` brings an existing `buffett-data.json` up to date (newest
+  hand-written pairs, current stock-context format) without calling the API.
 - Read a random sample of the output and delete bad pairs before training.
 - Never commit your API key.
 
