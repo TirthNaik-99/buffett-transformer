@@ -97,7 +97,8 @@ def score_stocks(bot, tickers, seed):
         a = bot.answer("Which of Buffett's rules does this company pass and which does it fail?",
                        context=context, seed=seed)
         problems = []
-        if count not in a:
+        n, m = count.split(" of ")
+        if not re.search(rf"\b{n} (?:out )?of {m}\b", a):
             problems.append(f"wrong count (should say {count})")
         missing = [f for f in fails if f.lower() not in a.lower()]
         if missing:

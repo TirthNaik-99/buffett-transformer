@@ -113,7 +113,9 @@ def split_data(data, seed=123):
 # Pairs that teach Buffett's core rules (don't time the market, don't borrow to buy
 # stocks, what each ratio means). They are a small part of the dataset, so the model
 # sees extra copies of them during training to make sure it learns them.
-UPSAMPLE_SOURCES = ("core principle", "ratio guide", "hand-written sample")
+# Rule-based stock summaries are included so stock answers follow their exact format
+# (the right "N of M" count and every failed rule), not the looser made-up-profile answers.
+UPSAMPLE_SOURCES = ("core principle", "ratio guide", "hand-written sample", "rule-based stock summary")
 
 
 def upsample(train_data, times):

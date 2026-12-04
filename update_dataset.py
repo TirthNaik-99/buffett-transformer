@@ -1,7 +1,8 @@
 # Bring an existing data/buffett-data.json up to date without calling the OpenAI API:
 #   1. Stock-ratio contexts get the summary line that buffett_ratios.ratios_to_context()
 #      now puts second ("Passes 9 of 13 Buffett rules with data. Fails: ...").
-#   2. The hand-written pairs in data/buffett-sample.json are added if missing.
+#   2. The hand-written pairs in data/buffett-sample.json are added if missing, and
+#      updated if their answer was rewritten.
 #   3. 400 rule-based stock summaries (answers built from the numbers by code) are added
 #      if the dataset has none.
 # Safe to run more than once.
@@ -32,6 +33,12 @@ def update(data, sample, rule_based=()):
             new = add_summary(e.get("input", ""))
             changed += new != e.get("input", "")
             e["input"] = new
+    newest = {s["instruction"].strip().lower(): s["output"] for s in sample}
+    for e in data:
+        if e.get("source") == "hand-written sample":
+            out = newest.get(e["instruction"].strip().lower(), e["output"])
+            changed += out != e["output"]
+            e["output"] = out
     have = {e["instruction"].strip().lower() for e in data}
     added = [{"instruction": s["instruction"], "input": s.get("input", ""), "output": s["output"],
               "source": "hand-written sample"}
@@ -57,4 +64,4 @@ if __name__ == "__main__":
     data, changed, added = update(data, sample, rule_based_stock_pairs(400))
     with open(args.data, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
-    print(f"{len(data)} pairs: {changed} stock contexts updated, {added} pairs added")
+    print(f"{len(data)} pairs: {changed} pairs updated, {added} pairs added")

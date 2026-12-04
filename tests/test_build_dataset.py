@@ -158,6 +158,10 @@ def test_update_dataset_adds_summary_and_samples():
     assert stock["input"].splitlines()[1] == "Passes 1 of 2 Buffett rules with data. Fails: Net profit margin"
     assert changed == 1 and added == 1
     assert update(data, sample)[1:] == (0, 0)
+    sample[0]["output"] = "No. Rewritten."                  # an edited answer replaces the old one
+    data, changed, added = update(data, sample)
+    assert (changed, added) == (1, 0)
+    assert next(e for e in data if e["source"] == "hand-written sample")["output"] == "No. Rewritten."
 
 
 def test_rule_based_stock_answers_match_the_numbers():

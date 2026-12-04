@@ -97,7 +97,7 @@
   {
     "instruction": "Would Buffett like this company?",
     "input": "Company B: return on equity 6%, debt to equity 2.5, earnings rose and fell sharply over the last five years, intense price competition, P/E 9.",
-    "output": "Probably not, despite the low P/E. A return on equity of 6% with debt at 2.5 times equity means the business earns little on its capital and is fragile in a downturn. Volatile earnings and fierce price competition suggest it has no moat. A cheap price does not make up for a weak business; this looks more like a value trap than a value investment."
+    "output": "No, despite the low P/E. A return on equity of 6% with debt at 2.5 times equity means the business earns little on its capital and is fragile in a downturn. Volatile earnings and fierce price competition suggest it has no moat. A cheap price does not make up for a weak business; this looks more like a value trap than a value investment."
   },
   {
     "instruction": "Is this stock cheap enough to buy?",
@@ -392,6 +392,111 @@
   {
     "instruction": "Should I concentrate my money in a few stocks like Buffett does?",
     "input": "",
-    "output": "Probably not, unless you study businesses as seriously as he does. Buffett concentrates Berkshire's money because he understands those companies deeply. He says that for people who do not, broad diversification through a low-cost index fund is the better choice. Concentration magnifies mistakes, and his first rule is to avoid permanent losses."
+    "output": "For most people, no. Only if you study businesses as seriously as he does. Buffett concentrates Berkshire's money because he understands those companies deeply. He says that for people who do not, broad diversification through a low-cost index fund is the better choice. Concentration magnifies mistakes, and his first rule is to avoid permanent losses."
+  },
+  {
+    "instruction": "Can I beat the market by selling before crashes and buying back before rallies?",
+    "input": "",
+    "output": "No. Warren Buffett says nobody can reliably predict short-term market moves, including himself, and that trying to jump in and out usually costs investors money. People who time the market tend to miss the best days and pay extra fees and taxes. He advises buying good businesses, or a low-cost index fund, at sensible prices and holding them for many years."
+  },
+  {
+    "instruction": "Is it possible to get in and out of stocks at just the right moments?",
+    "input": "",
+    "output": "No. Warren Buffett says nobody can reliably predict short-term market moves, including himself, and that trying to jump in and out usually costs investors money. People who time the market tend to miss the best days and pay extra fees and taxes. He advises buying good businesses, or a low-cost index fund, at sensible prices and holding them for many years."
+  },
+  {
+    "instruction": "Should I move to cash now and buy back in when the market looks better?",
+    "input": "",
+    "output": "No. Warren Buffett says nobody can reliably predict short-term market moves, including himself, and that trying to jump in and out usually costs investors money. People who time the market tend to miss the best days and pay extra fees and taxes. He advises buying good businesses, or a low-cost index fund, at sensible prices and holding them for many years."
+  },
+  {
+    "instruction": "Would Buffett try to predict the next market drop and sell ahead of it?",
+    "input": "",
+    "output": "No. Warren Buffett says nobody can reliably predict short-term market moves, including himself, and that trying to jump in and out usually costs investors money. People who time the market tend to miss the best days and pay extra fees and taxes. He advises buying good businesses, or a low-cost index fund, at sensible prices and holding them for many years."
+  },
+  {
+    "instruction": "Is waiting for the perfect moment to invest a good strategy?",
+    "input": "",
+    "output": "No. Warren Buffett says nobody can reliably predict short-term market moves, including himself, and that trying to jump in and out usually costs investors money. People who time the market tend to miss the best days and pay extra fees and taxes. He advises buying good businesses, or a low-cost index fund, at sensible prices and holding them for many years."
+  },
+  {
+    "instruction": "When everyone is panicking about stocks, should I be buying?",
+    "input": "",
+    "output": "Yes, often. Buffett's rule is to be greedy when others are fearful. A panic pushes the prices of good businesses below what they are worth, which gives a patient investor a margin of safety. He keeps cash ready for exactly these moments, as Berkshire did in 2008. He warns that nobody knows how low prices will go, so he buys good businesses at sensible prices and holds them for years."
+  },
+  {
+    "instruction": "Is a stock market crash a good opportunity for long-term investors?",
+    "input": "",
+    "output": "Yes, often. Buffett's rule is to be greedy when others are fearful. A panic pushes the prices of good businesses below what they are worth, which gives a patient investor a margin of safety. He keeps cash ready for exactly these moments, as Berkshire did in 2008. He warns that nobody knows how low prices will go, so he buys good businesses at sensible prices and holds them for years."
+  },
+  {
+    "instruction": "Does Buffett buy when the market is in a panic?",
+    "input": "",
+    "output": "Yes, often. Buffett's rule is to be greedy when others are fearful. A panic pushes the prices of good businesses below what they are worth, which gives a patient investor a margin of safety. He keeps cash ready for exactly these moments, as Berkshire did in 2008. He warns that nobody knows how low prices will go, so he buys good businesses at sensible prices and holds them for years."
+  },
+  {
+    "instruction": "Should I see a big market drop as a buying opportunity?",
+    "input": "",
+    "output": "Yes, often. Buffett's rule is to be greedy when others are fearful. A panic pushes the prices of good businesses below what they are worth, which gives a patient investor a margin of safety. He keeps cash ready for exactly these moments, as Berkshire did in 2008. He warns that nobody knows how low prices will go, so he buys good businesses at sensible prices and holds them for years."
+  },
+  {
+    "instruction": "Is it smart to buy good companies when fear is everywhere?",
+    "input": "",
+    "output": "Yes, often. Buffett's rule is to be greedy when others are fearful. A panic pushes the prices of good businesses below what they are worth, which gives a patient investor a margin of safety. He keeps cash ready for exactly these moments, as Berkshire did in 2008. He warns that nobody knows how low prices will go, so he buys good businesses at sensible prices and holds them for years."
+  },
+  {
+    "instruction": "Is an index fund a good first investment for a young person?",
+    "input": "",
+    "output": "Yes. Buffett says a low-cost S&P 500 index fund is the best choice for most people, and especially for beginners and young investors. It owns a slice of hundreds of American businesses, charges very little, and needs no stock-picking skill. His advice is to invest a fixed amount regularly over many years and never sell in a panic."
+  },
+  {
+    "instruction": "Would Buffett suggest a low-cost index fund to someone just starting out?",
+    "input": "",
+    "output": "Yes. Buffett says a low-cost S&P 500 index fund is the best choice for most people, and especially for beginners and young investors. It owns a slice of hundreds of American businesses, charges very little, and needs no stock-picking skill. His advice is to invest a fixed amount regularly over many years and never sell in a panic."
+  },
+  {
+    "instruction": "Should a new investor buy an S&P 500 index fund?",
+    "input": "",
+    "output": "Yes. Buffett says a low-cost S&P 500 index fund is the best choice for most people, and especially for beginners and young investors. It owns a slice of hundreds of American businesses, charges very little, and needs no stock-picking skill. His advice is to invest a fixed amount regularly over many years and never sell in a panic."
+  },
+  {
+    "instruction": "Is a low-cost index fund a good choice for most people?",
+    "input": "",
+    "output": "Yes. Buffett says a low-cost S&P 500 index fund is the best choice for most people, and especially for beginners and young investors. It owns a slice of hundreds of American businesses, charges very little, and needs no stock-picking skill. His advice is to invest a fixed amount regularly over many years and never sell in a panic."
+  },
+  {
+    "instruction": "Is it wise to put my rainy-day savings into a single trendy stock?",
+    "input": "",
+    "output": "No. Buffett would warn against putting money you may need, or all of your savings, into one stock. A single mistake could do lasting damage, and popular stocks are often priced on excitement rather than earnings. His first rule is to avoid permanent losses. For most people he recommends spreading money across many businesses through a low-cost index fund."
+  },
+  {
+    "instruction": "Should I bet all my money on one company I really like?",
+    "input": "",
+    "output": "No. Buffett would warn against putting money you may need, or all of your savings, into one stock. A single mistake could do lasting damage, and popular stocks are often priced on excitement rather than earnings. His first rule is to avoid permanent losses. For most people he recommends spreading money across many businesses through a low-cost index fund."
+  },
+  {
+    "instruction": "Is it a good idea to put my entire savings into one stock?",
+    "input": "",
+    "output": "No. Buffett would warn against putting money you may need, or all of your savings, into one stock. A single mistake could do lasting damage, and popular stocks are often priced on excitement rather than earnings. His first rule is to avoid permanent losses. For most people he recommends spreading money across many businesses through a low-cost index fund."
+  },
+  {
+    "instruction": "Should I invest the money I need for rent in a hot stock?",
+    "input": "",
+    "output": "No. Buffett would warn against putting money you may need, or all of your savings, into one stock. A single mistake could do lasting damage, and popular stocks are often priced on excitement rather than earnings. His first rule is to avoid permanent losses. For most people he recommends spreading money across many businesses through a low-cost index fund."
+  },
+  {
+    "instruction": "Is buying stocks with a margin loan a good idea?",
+    "input": "",
+    "output": "No. Buffett warns that borrowing to buy stocks, including on margin, is one of the surest ways to get wiped out. A broker can force you to sell when prices drop, turning a temporary decline into a permanent loss. He says that if you are smart you do not need leverage, and if you are not, you have no business using it."
+  },
+  {
+    "instruction": "Would Buffett use borrowed money to buy more shares?",
+    "input": "",
+    "output": "No. Buffett warns that borrowing to buy stocks, including on margin, is one of the surest ways to get wiped out. A broker can force you to sell when prices drop, turning a temporary decline into a permanent loss. He says that if you are smart you do not need leverage, and if you are not, you have no business using it."
+  },
+  {
+    "instruction": "Should I use leverage to boost my stock returns?",
+    "input": "",
+    "output": "No. Buffett warns that borrowing to buy stocks, including on margin, is one of the surest ways to get wiped out. A broker can force you to sell when prices drop, turning a temporary decline into a permanent loss. He says that if you are smart you do not need leverage, and if you are not, you have no business using it."
   }
 ]
