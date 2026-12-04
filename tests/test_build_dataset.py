@@ -127,3 +127,8 @@ def test_no_credits_stops_without_retrying():
     except bd.FatalAPIError:
         pass
     assert Completions.calls == 1
+
+
+def test_daily_request_cap_is_fatal():
+    assert bd.is_fatal(Exception("Rate limit reached for gpt-4o-mini on requests per day (RPD): Limit 50"))
+    assert not bd.is_fatal(Exception("Rate limit reached for gpt-4o-mini on tokens per min (TPM)"))

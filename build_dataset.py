@@ -265,7 +265,8 @@ class FatalAPIError(Exception):
 def is_fatal(error):
     text = f"{getattr(error, 'code', '')} {error}".lower()
     return any(s in text for s in ("insufficient_quota", "no credits", "invalid_api_key",
-                                   "incorrect api key", "model_not_found", "does not have access"))
+                                   "incorrect api key", "model_not_found", "does not have access",
+                                   "requests per day"))  # daily cap: retrying for hours won't help
 
 
 _shown_errors = set()
@@ -611,6 +612,9 @@ if __name__ == "__main__":
         main(parse_args())
     except FatalAPIError as e:
         sys.exit(f"\nStopped: the OpenAI API refused the request and retrying will not help.\n{e}\n"
+                 "If it says 'requests per day', your account is on OpenAI's free tier (about 50 requests a day). "
+                 "Add a payment method and at least $5 at https://platform.openai.com/settings/organization/billing/ "
+                 "to move to Tier 1, then rerun.\n"
                  "If it says you have no credits, add some at "
                  "https://platform.openai.com/settings/organization/billing/ and run the same command again; "
                  "anything already generated is cached and will not be paid for twice.")
