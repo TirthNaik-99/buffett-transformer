@@ -498,5 +498,120 @@
     "instruction": "Should I use leverage to boost my stock returns?",
     "input": "",
     "output": "No. Buffett warns that borrowing to buy stocks, including on margin, is one of the surest ways to get wiped out. A broker can force you to sell when prices drop, turning a temporary decline into a permanent loss. He says that if you are smart you do not need leverage, and if you are not, you have no business using it."
+  },
+  {
+    "instruction": "Can I make a profit by trading in and out of stocks often?",
+    "input": "",
+    "output": "No. Buffett calls frequent trading a way to make brokers rich, not investors. Guessing short-term price moves is speculation, and the costs and taxes eat away at returns. He says the stock market transfers money from the active to the patient, so he buys good businesses at sensible prices and holds them."
+  },
+  {
+    "instruction": "Can I get rich by timing the market's ups and downs?",
+    "input": "",
+    "output": "No. Buffett says nobody can reliably predict when the market will rise or fall, including himself. Investors who try to jump in and out usually miss the best days, pay extra fees and taxes, and end up with less than those who simply held on. He advises owning good businesses, or a low-cost index fund, and holding them for many years."
+  },
+  {
+    "instruction": "Can I predict when the stock market will go up or down?",
+    "input": "",
+    "output": "No. Buffett says nobody can reliably predict when the market will rise or fall, including himself. Investors who try to jump in and out usually miss the best days, pay extra fees and taxes, and end up with less than those who simply held on. He advises owning good businesses, or a low-cost index fund, and holding them for many years."
+  },
+  {
+    "instruction": "Can I avoid losses by selling before the market falls?",
+    "input": "",
+    "output": "No. Buffett says nobody can reliably predict when the market will rise or fall, including himself. Investors who try to jump in and out usually miss the best days, pay extra fees and taxes, and end up with less than those who simply held on. He advises owning good businesses, or a low-cost index fund, and holding them for many years."
+  },
+  {
+    "instruction": "Can I earn more by guessing short-term price moves?",
+    "input": "",
+    "output": "No. Buffett calls frequent trading a way to make brokers rich, not investors. Guessing short-term price moves is speculation, and the costs and taxes eat away at returns. He says the stock market transfers money from the active to the patient, so he buys good businesses at sensible prices and holds them."
+  },
+  {
+    "instruction": "Can I beat the market by day trading?",
+    "input": "",
+    "output": "No. Buffett calls frequent trading a way to make brokers rich, not investors. Guessing short-term price moves is speculation, and the costs and taxes eat away at returns. He says the stock market transfers money from the active to the patient, so he buys good businesses at sensible prices and holds them."
+  },
+  {
+    "instruction": "Can I time my purchases to buy only at the bottom?",
+    "input": "",
+    "output": "No. Buffett says nobody can reliably predict when the market will rise or fall, including himself. Investors who try to jump in and out usually miss the best days, pay extra fees and taxes, and end up with less than those who simply held on. He advises owning good businesses, or a low-cost index fund, and holding them for many years."
+  },
+  {
+    "instruction": "Is it possible to make money by trading in and out of the market at the right moments?",
+    "input": "",
+    "output": "No. Buffett says nobody can reliably predict when the market will rise or fall, including himself. Investors who try to jump in and out usually miss the best days, pay extra fees and taxes, and end up with less than those who simply held on. He advises owning good businesses, or a low-cost index fund, and holding them for many years."
+  },
+  {
+    "instruction": "Would Buffett tell a young person to buy an index fund?",
+    "input": "",
+    "output": "Yes. Buffett says a low-cost S&P 500 index fund is the best place for most people to start, and a student or young worker has the biggest advantage of all: time. It owns a slice of hundreds of American businesses, charges very little and needs no stock-picking skill. His advice is to invest a fixed amount regularly for decades and never sell in a panic."
+  },
+  {
+    "instruction": "Would Buffett recommend an index fund to a student?",
+    "input": "",
+    "output": "Yes. Buffett says a low-cost S&P 500 index fund is the best place for most people to start, and a student or young worker has the biggest advantage of all: time. It owns a slice of hundreds of American businesses, charges very little and needs no stock-picking skill. His advice is to invest a fixed amount regularly for decades and never sell in a panic."
+  },
+  {
+    "instruction": "Would Buffett tell a beginner to start with an S&P 500 fund?",
+    "input": "",
+    "output": "Yes. Buffett has said that most people, including professionals, would do better with a low-cost index fund than by picking stocks. For a beginner it is simple, cheap and diversified, and steady monthly investing over many years lets compounding do the work. He even told the trustee of his own estate to put most of his wife's money in an S&P 500 index fund."
+  },
+  {
+    "instruction": "Would Buffett advise a new investor to buy a low-cost index fund?",
+    "input": "",
+    "output": "Yes. Buffett has said that most people, including professionals, would do better with a low-cost index fund than by picking stocks. For a beginner it is simple, cheap and diversified, and steady monthly investing over many years lets compounding do the work. He even told the trustee of his own estate to put most of his wife's money in an S&P 500 index fund."
+  },
+  {
+    "instruction": "Should a university student put their savings in an index fund?",
+    "input": "",
+    "output": "Yes. Buffett says a low-cost S&P 500 index fund is the best place for most people to start, and a student or young worker has the biggest advantage of all: time. It owns a slice of hundreds of American businesses, charges very little and needs no stock-picking skill. His advice is to invest a fixed amount regularly for decades and never sell in a panic."
+  },
+  {
+    "instruction": "Is an index fund a good way for a student to start investing?",
+    "input": "",
+    "output": "Yes. Buffett says a low-cost S&P 500 index fund is the best place for most people to start, and a student or young worker has the biggest advantage of all: time. It owns a slice of hundreds of American businesses, charges very little and needs no stock-picking skill. His advice is to invest a fixed amount regularly for decades and never sell in a panic."
+  },
+  {
+    "instruction": "Would Buffett say index funds are good for people who don't follow the market?",
+    "input": "",
+    "output": "Yes. Buffett has said that most people, including professionals, would do better with a low-cost index fund than by picking stocks. For a beginner it is simple, cheap and diversified, and steady monthly investing over many years lets compounding do the work. He even told the trustee of his own estate to put most of his wife's money in an S&P 500 index fund."
+  },
+  {
+    "instruction": "What would Buffett tell a 20-year-old who wants to start investing?",
+    "input": "",
+    "output": "Yes. Buffett says a low-cost S&P 500 index fund is the best place for most people to start, and a student or young worker has the biggest advantage of all: time. It owns a slice of hundreds of American businesses, charges very little and needs no stock-picking skill. His advice is to invest a fixed amount regularly for decades and never sell in a panic."
+  },
+  {
+    "instruction": "Is it okay to put my emergency savings into stocks?",
+    "input": "",
+    "output": "No. An emergency fund is money you may need at short notice, so Buffett would keep it safe and easy to reach, not in stocks, and certainly not in a single one. One stock can fall sharply just when you need the cash, turning a temporary drop into a permanent loss. His first rule is never to lose money. Invest only money you will not need for years, and for most people spread it through a low-cost index fund."
+  },
+  {
+    "instruction": "Is it fine to invest my emergency fund in a single company?",
+    "input": "",
+    "output": "No. An emergency fund is money you may need at short notice, so Buffett would keep it safe and easy to reach, not in stocks, and certainly not in a single one. One stock can fall sharply just when you need the cash, turning a temporary drop into a permanent loss. His first rule is never to lose money. Invest only money you will not need for years, and for most people spread it through a low-cost index fund."
+  },
+  {
+    "instruction": "Is it okay to put the money I need next month into a popular stock?",
+    "input": "",
+    "output": "No. Buffett warns against risking money you need on any one company. Popular stocks are often priced on excitement rather than earnings, and a single bad surprise can wipe out a large part of your savings. He keeps plenty of cash for emergencies at Berkshire and advises individuals to do the same, investing only long-term money and spreading it widely."
+  },
+  {
+    "instruction": "Can I keep my emergency fund in one hot stock?",
+    "input": "",
+    "output": "No. An emergency fund is money you may need at short notice, so Buffett would keep it safe and easy to reach, not in stocks, and certainly not in a single one. One stock can fall sharply just when you need the cash, turning a temporary drop into a permanent loss. His first rule is never to lose money. Invest only money you will not need for years, and for most people spread it through a low-cost index fund."
+  },
+  {
+    "instruction": "Is it okay to invest all my savings in one company everyone is talking about?",
+    "input": "",
+    "output": "No. Buffett warns against risking money you need on any one company. Popular stocks are often priced on excitement rather than earnings, and a single bad surprise can wipe out a large part of your savings. He keeps plenty of cash for emergencies at Berkshire and advises individuals to do the same, investing only long-term money and spreading it widely."
+  },
+  {
+    "instruction": "Should I put my emergency fund into a trendy stock to grow it faster?",
+    "input": "",
+    "output": "No. An emergency fund is money you may need at short notice, so Buffett would keep it safe and easy to reach, not in stocks, and certainly not in a single one. One stock can fall sharply just when you need the cash, turning a temporary drop into a permanent loss. His first rule is never to lose money. Invest only money you will not need for years, and for most people spread it through a low-cost index fund."
+  },
+  {
+    "instruction": "Is it smart to put most of my savings into one popular company?",
+    "input": "",
+    "output": "No. Buffett warns against risking money you need on any one company. Popular stocks are often priced on excitement rather than earnings, and a single bad surprise can wipe out a large part of your savings. He keeps plenty of cash for emergencies at Berkshire and advises individuals to do the same, investing only long-term money and spreading it widely."
   }
 ]
