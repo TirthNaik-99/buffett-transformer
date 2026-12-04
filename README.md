@@ -70,11 +70,13 @@ Runtime → Change runtime type → **T4 GPU**, then:
 %cd buffett-transformer
 !pip install -q tiktoken
 # Upload data/buffett-data.json with the file sidebar, then:
-!python buffett_finetune.py --data data/buffett-data.json --model 355M --epochs 3
+!python buffett_finetune.py --data data/buffett-data.json --model 355M --epochs 1 --batch-size 2
 ```
 
 - Outputs: `buffett-gpt2-355M.pth` (the model), `results/loss-plot.png`, and
   `results/test-responses.json` (the model's answers to held-out questions next to the real answers).
+- Core-principle, ratio-guide and hand-written pairs are shown 3 times each in training
+  (`--upsample 3`, the default), since they are only ~12% of the data. `--upsample 1` turns it off.
 - Stop adding epochs when the validation loss in the plot starts going up.
 - Out of GPU memory: add `--batch-size 2`, or use `--model 124M`. Keep `--max-length` at 768
   if you can; stock-ratio examples are about 600 tokens long.

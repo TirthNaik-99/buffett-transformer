@@ -10,7 +10,7 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from buffett_config import TEST_CONFIG, extract_answer, format_input, format_prompt  # noqa: E402
-from buffett_finetune import BuffettDataset, collate_fn, main, parse_args  # noqa: E402
+from buffett_finetune import BuffettDataset, collate_fn, main, parse_args, upsample  # noqa: E402
 from gpt_model import GPTModel  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -58,6 +58,16 @@ def test_collate_masks_prompt_and_padding():
         assert trained == ids[prompt_len:] + [50256]
         assert len(trained) == answer_len + 1
     assert inputs.shape == targets.shape
+
+
+def test_upsample_repeats_only_core_pairs():
+    data = [{"instruction": "q1", "output": "a", "source": "core principle"},
+            {"instruction": "q2", "output": "a", "source": "Berkshire letter 1990"},
+            {"instruction": "q3", "output": "a", "source": "ratio guide"}]
+    out = upsample(data, 3)
+    counts = {q: sum(e["instruction"] == q for e in out) for q in ("q1", "q2", "q3")}
+    assert counts == {"q1": 3, "q2": 1, "q3": 3}
+    assert len(upsample(data, 1)) == 3
 
 
 def test_test_mode_training_and_chat(tmp_path):

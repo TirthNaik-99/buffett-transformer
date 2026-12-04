@@ -110,6 +110,22 @@ def split_data(data, seed=123):
     return data[:n_train], data[n_train + n_test:], data[n_train:n_train + n_test]
 
 
+# Pairs that teach Buffett's core rules (don't time the market, don't borrow to buy
+# stocks, what each ratio means). They are a small part of the dataset, so the model
+# sees extra copies of them during training to make sure it learns them.
+UPSAMPLE_SOURCES = ("core principle", "ratio guide", "hand-written sample")
+
+
+def upsample(train_data, times):
+    """Repeat the core-rule pairs `times` times in total (training split only)."""
+    if times <= 1:
+        return list(train_data)
+    extra = [e for e in train_data if e.get("source") in UPSAMPLE_SOURCES]
+    data = list(train_data) + extra * (times - 1)
+    random.Random(7).shuffle(data)
+    return data
+
+
 def build_model(args, device):
     if args.test_mode:
         cfg = dict(TEST_CONFIG)
@@ -156,6 +172,10 @@ def main(args):
     train_data, val_data, test_data = split_data(data)
     if args.test_mode:
         train_data, val_data, test_data = train_data[:16], val_data[:4], test_data[:2]
+    n_core = sum(1 for e in train_data if e.get("source") in UPSAMPLE_SOURCES)
+    train_data = upsample(train_data, args.upsample)
+    if n_core and args.upsample > 1:
+        print(f"Core-rule pairs ({n_core}) shown {args.upsample}x in training")
     print(f"Examples - train: {len(train_data)}, val: {len(val_data)}, test: {len(test_data)}")
     if len(train_data) < args.batch_size:
         raise ValueError(
@@ -231,6 +251,8 @@ def parse_args(argv=None):
     p.add_argument("--max-new-tokens", type=int, default=200, help="Answer length for the test answers")
     p.add_argument("--eval-freq", type=int, default=50, help="Print train/val loss every N steps")
     p.add_argument("--test-answers", type=int, default=30, help="How many test questions to answer at the end")
+    p.add_argument("--upsample", type=int, default=3,
+                   help="Show core-principle, ratio-guide and hand-written pairs this many times (1 = off)")
     p.add_argument("--no-mask-prompt", action="store_true", help="Also train on the prompt tokens (book default)")
     p.add_argument("--out", default=None, help="Where to save the model (.pth)")
     p.add_argument("--results-dir", default="results")
