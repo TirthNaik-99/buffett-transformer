@@ -171,3 +171,10 @@ def test_rule_based_stock_answers_match_the_numbers():
         for name in ([] if fails == "none" else fails.split(", ")):
             assert name in p["output"].split("Strengths:")[0]
         assert bd.keep(p)
+
+
+def test_evaluate_matching():
+    import evaluate as ev
+    assert ev.first_sentence("No. Buffett warns against it. More text.") == "no."
+    assert ev.has("probably not. he says", ["probably not", "no"]) == ["probably not"]
+    assert ev.has("it can't be known", ["can", "no"]) == []

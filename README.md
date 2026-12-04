@@ -19,7 +19,8 @@ Warren Buffett explains them in his shareholder letters.
 | `build_dataset.py` | Builds the full dataset: downloads Berkshire's letters and drafts Q&A pairs with the OpenAI API. |
 | `data/buffett-sample.json` | 67 hand-written Q&A pairs on Buffett's core rules; also show the data format. |
 | `update_dataset.py` | Updates an existing dataset with the newest hand-written pairs and stock-context format, no API needed. |
-| `tests/test_pipeline.py` | Checks that the model, data pipeline, training and chat all run. |
+| `evaluate.py` | Scores a trained model on held-out questions and real companies (pass/fail per answer). |
+| `tests/` | Check that the model, data pipeline, dataset builder, training and chat all run. |
 
 ## Data format
 
@@ -109,6 +110,16 @@ The model file is read from `buffett-gpt2-355M.pth`, or from the path in the
 `BUFFETT_MODEL_PATH` environment variable. It runs on CPU too, just more slowly.
 
 Terminal chat: `python buffett_chat.py --model-path buffett-gpt2-355M.pth`
+
+## Score the model
+
+```bash
+python evaluate.py --model-path buffett-gpt2-355M.pth
+```
+
+12 reworded questions on Buffett's core views (the first sentence must take his side and
+nothing may contradict him) and 6 real companies (the answer must give the right number of
+rules passed and name every failed rule). None of the questions are in the training data.
 
 ## Check the code runs
 
