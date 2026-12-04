@@ -183,7 +183,7 @@ def main(args):
     start = time.time()
     train_losses, val_losses, _ = train_model_simple(
         model, train_loader, val_loader, optimizer, device,
-        num_epochs=args.epochs, eval_freq=5, eval_iter=5,
+        num_epochs=args.epochs, eval_freq=args.eval_freq, eval_iter=5,
         start_context=format_input(val_data[0]) if val_data else format_input(train_data[0]),
         tokenizer=tokenizer,
     )
@@ -194,8 +194,11 @@ def main(args):
         save_loss_plot(train_losses, val_losses, args.epochs,
                        os.path.join(args.results_dir, "loss-plot.png"))
 
-    # Answer the held-out test questions so you can compare them with the real answers
+    # Answer some held-out test questions so you can compare them with the real answers
+    # (generation is slow without a KV cache, so only the first --test-answers of them)
     model.eval()
+    test_data = test_data[:args.test_answers]
+    print(f"Answering {len(test_data)} test questions")
     for entry in test_data:
         prompt = format_input(entry)
         token_ids = generate(
@@ -226,6 +229,8 @@ def parse_args(argv=None):
     p.add_argument("--max-length", type=int, default=768,
                    help="Max tokens per example. Stock-ratio examples need ~600; lower it only if you run out of GPU memory")
     p.add_argument("--max-new-tokens", type=int, default=200, help="Answer length for the test answers")
+    p.add_argument("--eval-freq", type=int, default=50, help="Print train/val loss every N steps")
+    p.add_argument("--test-answers", type=int, default=30, help="How many test questions to answer at the end")
     p.add_argument("--no-mask-prompt", action="store_true", help="Also train on the prompt tokens (book default)")
     p.add_argument("--out", default=None, help="Where to save the model (.pth)")
     p.add_argument("--results-dir", default="results")

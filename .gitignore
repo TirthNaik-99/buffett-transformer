@@ -18,3 +18,7 @@ data/raw/
 
 # macOS
 .DS_Store
+
+# Generated dataset: contains many short quotes from the letters, so it is shared
+# through Google Drive rather than this public repo
+data/buffett-data.json

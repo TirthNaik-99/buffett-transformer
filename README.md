@@ -61,6 +61,8 @@ letters the script already downloads, so it is not added (it would only duplicat
 
 ## Train in Google Colab
 
+Easiest: open [colab_train.ipynb](https://colab.research.google.com/github/TirthNaik-99/buffett-transformer/blob/main/colab_train.ipynb) in Colab and run the cells top to bottom. Or by hand:
+
 Runtime → Change runtime type → **T4 GPU**, then:
 
 ```python
