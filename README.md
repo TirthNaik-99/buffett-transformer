@@ -39,7 +39,7 @@ https://www.berkshirehathaway.com/letters/letters.html (1977–2003 are web page
 Runtime → Change runtime type → **T4 GPU**, then:
 
 ```python
-!git clone <our-repo-url> buffett-transformer
+!git clone https://github.com/TirthNaik-99/buffett-transformer.git
 %cd buffett-transformer
 !pip install -q tiktoken
 # Upload data/buffett-data.json with the file sidebar, then:
