@@ -604,6 +604,21 @@ def dedupe(entries, threshold=0.85):
 # Main
 #####################################
 
+def load_env_file(path=os.path.join(ROOT, ".env")):
+    """Read KEY=value lines from .env (ignored by git) unless the variable is already set."""
+    if not os.path.exists(path):
+        return
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            value = value.strip().strip('"').strip("'")
+            if value and not os.environ.get(key.strip()):
+                os.environ[key.strip()] = value
+
+
 def main(args):
     docs = load_documents(args.max_letters)
     chunks = build_chunks(docs, args.chunk_words)
@@ -628,8 +643,10 @@ def main(args):
         args.ratio_pairs_per_rule = min(args.ratio_pairs_per_rule, 3)
         print(f"Test run: {len(chunks)} passages, {args.stock_pairs} stock pairs, a few ratio pairs")
 
+    load_env_file()
     if not os.environ.get("OPENAI_API_KEY"):
-        sys.exit("Set OPENAI_API_KEY first:  export OPENAI_API_KEY=your-key")
+        sys.exit("No OpenAI key found. Paste it into the .env file in the project folder as\n"
+                 "OPENAI_API_KEY=sk-...   (or run: export OPENAI_API_KEY=your-key)")
     from openai import OpenAI
     client = OpenAI()
     try:
