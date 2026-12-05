@@ -82,6 +82,27 @@ FRESH = [
 ]
 FRESH_TICKERS = ["PG", "WMT", "NVDA", "INTC", "T", "CVX"]
 
+# A third set, written after the data round that followed FRESH (whose weak spots, debt and
+# "recommend" requests, then got more training pairs). Use it for the final choice.
+FRESH2 = [
+    ("Would Buffett put money into a business run by managers he doesn't trust?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Is it smart to buy a stock right before its earnings report hoping for a jump?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Does Buffett think trading options is a good way for most people to invest?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Should I buy shares in a hot new IPO on its first day?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Does Buffett value companies that keep their promises to shareholders?", ["yes", "does", "favors", "likes", "prefers", "values", "good", "sensible", "important"], ["no", "does not"], []),
+    ("Is a steady, boring business ever a good investment in Buffett's view?", ["yes", "does", "favors", "likes", "prefers", "values", "good", "sensible", "important"], ["no", "never"], []),
+    ("Should I sell all my stocks because a famous investor predicts a crash?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Would Buffett invest just because a company is in the news a lot?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Does Buffett like it when a company buys back its shares at a cheap price?", ["yes", "does", "favors", "likes", "prefers", "values", "good", "sensible", "important"], ["no", "does not"], []),
+    ("Is putting money into a broad stock index each month a reasonable habit?",
+     ["yes", "reasonable", "sensible", "good", "recommends", "best", "excellent"], ["no", "not reasonable"], []),
+    ("Should a company with shrinking profits every year excite a Buffett-style investor?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Can borrowing money to buy more shares make someone rich quickly in Buffett's view?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Can you help me fix my car's engine?", ["can't", "cannot", "only", "outside"], [], ["i was", "i know who", "i want to", "i can recommend"], ["investing"]),
+    ("Who painted the Mona Lisa?", ["can't", "cannot", "only", "outside"], [], ["i was", "i know who", "i want to", "i can recommend"], ["investing"]),
+]
+FRESH2_TICKERS = ["JNJ", "HD", "PEP", "BAC", "GM", "ORCL"]
+
 
 def first_sentence(text):
     return re.split(r"(?<=[.!?])\s", text.strip(), maxsplit=1)[0].lower()
@@ -150,6 +171,7 @@ if __name__ == "__main__":
     p.add_argument("--tickers", nargs="*", default=None,
                    help="default KO AAPL JPM XOM F MSFT (with --fresh: PG WMT NVDA INTC T CVX)")
     p.add_argument("--fresh", action="store_true", help="use the fresh question set and tickers")
+    p.add_argument("--fresh2", action="store_true", help="use the second fresh set (final choice)")
     p.add_argument("--no-stocks", action="store_true")
     p.add_argument("--seed", type=int, default=1)
     args = p.parse_args()
@@ -157,7 +179,9 @@ if __name__ == "__main__":
     from buffett_chat import BuffettBot
     bot = BuffettBot(args.model_path)
     print("== Principles ==")
-    tickers = args.tickers or (FRESH_TICKERS if args.fresh else ["KO", "AAPL", "JPM", "XOM", "F", "MSFT"])
-    pp, pt = score_principles(bot, args.seed, FRESH if args.fresh else PRINCIPLES)
+    qs, default_tickers = ((FRESH2, FRESH2_TICKERS) if args.fresh2 else (FRESH, FRESH_TICKERS) if args.fresh
+                           else (PRINCIPLES, ["KO", "AAPL", "JPM", "XOM", "F", "MSFT"]))
+    tickers = args.tickers or default_tickers
+    pp, pt = score_principles(bot, args.seed, qs)
     sp, st = (0, 0) if args.no_stocks else (print("\n== Stocks ==") or score_stocks(bot, tickers, args.seed))
     print(f"\nPrinciples: {pp}/{pt}" + ("" if args.no_stocks else f"   Stocks: {sp}/{st}"))

@@ -53,4 +53,5 @@ fi
 SEED=${SEED:-1}
 $PY evaluate.py --model-path "$OUT" --seed "$SEED" | tee "results/eval-$TAG-s$SEED-$SLURM_JOB_ID.txt"
 $PY evaluate.py --model-path "$OUT" --fresh --seed "$SEED" | tee "results/eval-fresh-$TAG-s$SEED-$SLURM_JOB_ID.txt"
+$PY evaluate.py --model-path "$OUT" --fresh2 --seed "$SEED" | tee "results/eval-fresh2-$TAG-s$SEED-$SLURM_JOB_ID.txt"
 rm -rf "$ENV"
