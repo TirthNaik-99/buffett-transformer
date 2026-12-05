@@ -11,6 +11,7 @@
 # Submit (from this folder):   sbatch explorer_train.sbatch            # GPT-2 774M
 #                              MODEL=355M sbatch explorer_train.sbatch
 #                              EPOCHS=2 OUT=774M-2ep.pth TAG=774M-2ep sbatch explorer_train.sbatch
+#                              MODEL=1558M SAVE_HALF=1 sbatch --gres=gpu:h200:1 explorer_train.sbatch   # GPT-2 XL
 # Watch:                       squeue -u $USER ;  tail -f logs/train-<jobid>.out
 #
 # The trained model (buffett-gpt2-<size>.pth) loads in Colab on a T4 for testing.
@@ -47,7 +48,7 @@ if [ -z "${EVAL_ONLY:-}" ]; then   # EVAL_ONLY=1 scores an existing $OUT without
     $PY update_dataset.py --data data/buffett-data.json
     PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY buffett_finetune.py \
         --data data/buffett-data.json --model "$MODEL" --epochs "$EPOCHS" --batch-size 2 --upsample 3 \
-        --train-seed "${TRAIN_SEED:-123}" \
+        --train-seed "${TRAIN_SEED:-123}" ${SAVE_HALF:+--save-half} \
         --out "$OUT" --results-dir "results/$TAG"
     echo "$(date +%T) training done, scoring"
 fi

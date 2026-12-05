@@ -244,14 +244,17 @@ def main(args):
     print("Test answers saved to", responses_path)
 
     out = args.out or ("buffett-gpt-test.pth" if args.test_mode else f"buffett-gpt2-{args.model}.pth")
-    torch.save({"config": cfg, "state_dict": model.state_dict()}, out)
+    state = model.state_dict()
+    if args.save_half:  # loading copies these back into float32 weights
+        state = {k: v.to(torch.float16) for k, v in state.items()}
+    torch.save({"config": cfg, "state_dict": state}, out)
     print("Model saved to", out)
 
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description="Finetune the hand-coded GPT on Buffett Q&A data")
     p.add_argument("--data", default="data/buffett-sample.json", help="JSON list of instruction/input/output")
-    p.add_argument("--model", default="355M", choices=["124M", "355M", "774M"], help="GPT-2 size to start from")
+    p.add_argument("--model", default="355M", choices=["124M", "355M", "774M", "1558M"], help="GPT-2 size to start from")
     p.add_argument("--epochs", type=int, default=3)
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--lr", type=float, default=5e-5)
@@ -265,6 +268,8 @@ def parse_args(argv=None):
     p.add_argument("--upsample", type=int, default=3,
                    help="Show core-principle and ratio-guide pairs this many times, hand-written pairs twice that (1 = off)")
     p.add_argument("--no-mask-prompt", action="store_true", help="Also train on the prompt tokens (book default)")
+    p.add_argument("--save-half", action="store_true",
+                   help="Save the weights as 16-bit floats: half the file size, loads the same way")
     p.add_argument("--out", default=None, help="Where to save the model (.pth)")
     p.add_argument("--results-dir", default="results")
     p.add_argument("--test-mode", action="store_true", help="Tiny model on CPU, no download; checks the code runs")

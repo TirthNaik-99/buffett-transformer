@@ -99,6 +99,10 @@ mkdir -p logs && sbatch explorer_train.sbatch          # MODEL=355M sbatch ... f
 Copy the resulting `buffett-gpt2-774M.pth` to `MyDrive/buffett-models/` and test it in Colab
 (steps 6 and 6b, with the new file name). A 774M model is ~3 GB and runs fine on a T4.
 
+The largest GPT-2 (1558M, "XL") needs an H200 to train:
+`MODEL=1558M SAVE_HALF=1 sbatch --gres=gpu:h200:1 explorer_train.sbatch`. `SAVE_HALF` stores the
+weights as 16-bit floats (~3 GB instead of ~6 GB); the model still loads and runs on a T4.
+
 ## Use the model (for the UI)
 
 ```python
