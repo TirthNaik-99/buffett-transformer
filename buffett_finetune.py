@@ -121,15 +121,16 @@ UPSAMPLE_SOURCES = ("core principle", "ratio guide", "hand-written sample", "rul
 def upsample(train_data, times):
     """Repeat the core-rule pairs `times` times in total (training split only).
 
-    Hand-written pairs get the same repetition: at 6x the model began copying their
-    answers word for word into unrelated questions.
+    Hand-written pairs, written to fix specific wrong answers, are repeated twice as often.
+    (At the same 3x as the rest, v7 started taking the wrong side on margin and panics.)
     """
     if times <= 1:
         return list(train_data)
     data = list(train_data)
     for e in train_data:
         if e.get("source") in UPSAMPLE_SOURCES:
-            data.extend([e] * (times - 1))
+            copies = times * 2 if e.get("source") == "hand-written sample" else times
+            data.extend([e] * (copies - 1))
     random.Random(7).shuffle(data)
     return data
 
