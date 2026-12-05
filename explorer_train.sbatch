@@ -10,6 +10,7 @@
 #
 # Submit (from this folder):   sbatch explorer_train.sbatch            # GPT-2 774M
 #                              MODEL=355M sbatch explorer_train.sbatch
+#                              EPOCHS=2 OUT=774M-2ep.pth TAG=774M-2ep sbatch explorer_train.sbatch
 # Watch:                       squeue -u $USER ;  tail -f logs/train-<jobid>.out
 #
 # The trained model (buffett-gpt2-<size>.pth) loads in Colab on a T4 for testing.
@@ -25,6 +26,9 @@
 set -euo pipefail
 export PYTHONUNBUFFERED=1   # show progress in the log as it happens
 MODEL=${MODEL:-774M}
+EPOCHS=${EPOCHS:-1}
+OUT=${OUT:-buffett-gpt2-$MODEL.pth}
+TAG=${TAG:-$MODEL}
 cd "$SLURM_SUBMIT_DIR"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 echo "$(date +%T) building the environment on local disk"
@@ -41,8 +45,9 @@ echo "$(date +%T) environment ready"
 
 $PY update_dataset.py --data data/buffett-data.json
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY buffett_finetune.py \
-    --data data/buffett-data.json --model "$MODEL" --epochs 1 --batch-size 2 --upsample 3 \
-    --out "buffett-gpt2-$MODEL.pth"
+    --data data/buffett-data.json --model "$MODEL" --epochs "$EPOCHS" --batch-size 2 --upsample 3 \
+    --out "$OUT" --results-dir "results/$TAG"
 echo "$(date +%T) training done, scoring"
-$PY evaluate.py --model-path "buffett-gpt2-$MODEL.pth" | tee "results/eval-$MODEL-$SLURM_JOB_ID.txt"
+$PY evaluate.py --model-path "$OUT" | tee "results/eval-$TAG-$SLURM_JOB_ID.txt"
+$PY evaluate.py --model-path "$OUT" --fresh | tee "results/eval-fresh-$TAG-$SLURM_JOB_ID.txt"
 rm -rf "$ENV"

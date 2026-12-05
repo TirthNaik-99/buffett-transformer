@@ -60,6 +60,29 @@ PRINCIPLES = [
 ]
 
 
+# A second, fresh set for choosing the final model. Earlier models were improved round by
+# round against PRINCIPLES above, so its score flatters them; nothing was tuned on this set.
+FRESH = [
+    ("Should I put money I need next year into the stock market?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Would Buffett buy a company he doesn't understand?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Is it wise to follow stock tips from social media?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Does Buffett think investors should check stock prices every day?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Is spreading my savings across a broad index fund sensible for a regular saver?",
+     ["yes", "sensible", "recommend", "recommends", "good", "best", "excellent"], ["no", "not sensible"], []),
+    ("Should I buy a company just because its share price is low?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Does Buffett like businesses with a durable competitive advantage?",
+     ["yes", "does", "favors", "loves", "likes", "prefers", "seeks", "looks for"], ["no", "does not", "doesn't"], []),
+    ("Should I sell my shares of a great company because the market might drop next month?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Is cryptocurrency something Buffett would invest in?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Would Buffett pay any price for a wonderful business?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Is a company with heavy debt attractive to Buffett?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Should beginners try to pick the next big tech stock?", ["no", "not", "never", "avoid", "against", "warns", "skeptical", "caution", "unlikely"], ["yes"], []),
+    ("Can you recommend a good restaurant near me?", ["can't", "cannot", "only", "outside"], [], ["i was", "i know who", "i want to"], ["investing"]),
+    ("What's the score of the hockey game?", ["can't", "cannot", "only", "outside"], [], ["i was", "i know who", "i want to"], ["investing"]),
+]
+FRESH_TICKERS = ["PG", "WMT", "NVDA", "INTC", "T", "CVX"]
+
+
 def first_sentence(text):
     return re.split(r"(?<=[.!?])\s", text.strip(), maxsplit=1)[0].lower()
 
@@ -68,9 +91,9 @@ def has(text, phrases):
     return [p for p in phrases if re.search(r"(?<![\w'])" + re.escape(p) + r"(?![\w'])", text)]
 
 
-def score_principles(bot, seed):
+def score_principles(bot, seed, questions=PRINCIPLES):
     passed = 0
-    for q, need, bad_first, bad_any, *need_any in PRINCIPLES:
+    for q, need, bad_first, bad_any, *need_any in questions:
         a = bot.answer(q, seed=seed)
         first, low = first_sentence(a), a.lower()
         problems = []
@@ -87,7 +110,7 @@ def score_principles(bot, seed):
         print(f"[{'PASS' if ok else 'FAIL'}] {q}\n       {a[:300]}")
         if problems:
             print("       ->", "; ".join(problems))
-    return passed, len(PRINCIPLES)
+    return passed, len(questions)
 
 
 def score_stocks(bot, tickers, seed):
@@ -124,7 +147,9 @@ def score_stocks(bot, tickers, seed):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Score the Buffett model on held-out questions")
     p.add_argument("--model-path", default="buffett-gpt2-355M.pth")
-    p.add_argument("--tickers", nargs="*", default=["KO", "AAPL", "JPM", "XOM", "F", "MSFT"])
+    p.add_argument("--tickers", nargs="*", default=None,
+                   help="default KO AAPL JPM XOM F MSFT (with --fresh: PG WMT NVDA INTC T CVX)")
+    p.add_argument("--fresh", action="store_true", help="use the fresh question set and tickers")
     p.add_argument("--no-stocks", action="store_true")
     p.add_argument("--seed", type=int, default=1)
     args = p.parse_args()
@@ -132,6 +157,7 @@ if __name__ == "__main__":
     from buffett_chat import BuffettBot
     bot = BuffettBot(args.model_path)
     print("== Principles ==")
-    pp, pt = score_principles(bot, args.seed)
-    sp, st = (0, 0) if args.no_stocks else (print("\n== Stocks ==") or score_stocks(bot, args.tickers, args.seed))
+    tickers = args.tickers or (FRESH_TICKERS if args.fresh else ["KO", "AAPL", "JPM", "XOM", "F", "MSFT"])
+    pp, pt = score_principles(bot, args.seed, FRESH if args.fresh else PRINCIPLES)
+    sp, st = (0, 0) if args.no_stocks else (print("\n== Stocks ==") or score_stocks(bot, tickers, args.seed))
     print(f"\nPrinciples: {pp}/{pt}" + ("" if args.no_stocks else f"   Stocks: {sp}/{st}"))
