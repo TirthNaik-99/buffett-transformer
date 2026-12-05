@@ -43,11 +43,14 @@ $PY -m pip install -q --no-cache-dir tiktoken numpy requests tqdm matplotlib ten
 $PY -c "import torch, sys; ok = torch.cuda.is_available(); print('torch', torch.__version__, 'CUDA available:', ok); sys.exit(0 if ok else 'PyTorch cannot use the GPU')"
 echo "$(date +%T) environment ready"
 
-$PY update_dataset.py --data data/buffett-data.json
-PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY buffett_finetune.py \
-    --data data/buffett-data.json --model "$MODEL" --epochs "$EPOCHS" --batch-size 2 --upsample 3 \
-    --out "$OUT" --results-dir "results/$TAG"
-echo "$(date +%T) training done, scoring"
-$PY evaluate.py --model-path "$OUT" | tee "results/eval-$TAG-$SLURM_JOB_ID.txt"
-$PY evaluate.py --model-path "$OUT" --fresh | tee "results/eval-fresh-$TAG-$SLURM_JOB_ID.txt"
+if [ -z "${EVAL_ONLY:-}" ]; then   # EVAL_ONLY=1 scores an existing $OUT without training
+    $PY update_dataset.py --data data/buffett-data.json
+    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY buffett_finetune.py \
+        --data data/buffett-data.json --model "$MODEL" --epochs "$EPOCHS" --batch-size 2 --upsample 3 \
+        --out "$OUT" --results-dir "results/$TAG"
+    echo "$(date +%T) training done, scoring"
+fi
+SEED=${SEED:-1}
+$PY evaluate.py --model-path "$OUT" --seed "$SEED" | tee "results/eval-$TAG-s$SEED-$SLURM_JOB_ID.txt"
+$PY evaluate.py --model-path "$OUT" --fresh --seed "$SEED" | tee "results/eval-fresh-$TAG-s$SEED-$SLURM_JOB_ID.txt"
 rm -rf "$ENV"
