@@ -803,5 +803,95 @@
     "instruction": "Would Warren Buffett advise investing with borrowed money?",
     "input": "",
     "output": "No. Buying on margin means borrowing from your broker to buy stocks, and Buffett warns strongly against it. If prices fall, the broker can sell your shares at the worst moment, and a temporary drop becomes a permanent loss. He has seen smart people wiped out this way and says it is never worth risking what you have for what you don't need."
+  },
+  {
+    "instruction": "Does Buffett like companies that borrow a lot of money?",
+    "input": "",
+    "output": "No. Buffett prefers companies that need little or no debt. Heavy borrowing leaves a business fragile: when sales slow or interest rates rise, the debt still has to be paid, and owners can be wiped out. He looks for businesses that earn so much that they can grow from their own profits, and he checks that long-term debt could be repaid from about three or four years of earnings."
+  },
+  {
+    "instruction": "Would Buffett invest in a business that is loaded with debt?",
+    "input": "",
+    "output": "No. Buffett prefers companies that need little or no debt. Heavy borrowing leaves a business fragile: when sales slow or interest rates rise, the debt still has to be paid, and owners can be wiped out. He looks for businesses that earn so much that they can grow from their own profits, and he checks that long-term debt could be repaid from about three or four years of earnings."
+  },
+  {
+    "instruction": "Is a highly indebted company a safe investment?",
+    "input": "",
+    "output": "Usually not. Buffett sees a big debt load as a warning sign. A wonderful business rarely needs to borrow much, because it produces plenty of cash. Debt magnifies bad years and can force a company to sell assets or raise money at the worst time. He would rather own a business with modest debt and steady earnings, even if leverage could boost returns in good years."
+  },
+  {
+    "instruction": "How does Buffett view companies with big loans on their balance sheet?",
+    "input": "",
+    "output": "Usually not. Buffett sees a big debt load as a warning sign. A wonderful business rarely needs to borrow much, because it produces plenty of cash. Debt magnifies bad years and can force a company to sell assets or raise money at the worst time. He would rather own a business with modest debt and steady earnings, even if leverage could boost returns in good years."
+  },
+  {
+    "instruction": "Is lots of leverage a good sign in a company?",
+    "input": "",
+    "output": "No. Buffett prefers companies that need little or no debt. Heavy borrowing leaves a business fragile: when sales slow or interest rates rise, the debt still has to be paid, and owners can be wiped out. He looks for businesses that earn so much that they can grow from their own profits, and he checks that long-term debt could be repaid from about three or four years of earnings."
+  },
+  {
+    "instruction": "Would Buffett buy a stock of a company that keeps borrowing to grow?",
+    "input": "",
+    "output": "Usually not. Buffett sees a big debt load as a warning sign. A wonderful business rarely needs to borrow much, because it produces plenty of cash. Debt magnifies bad years and can force a company to sell assets or raise money at the worst time. He would rather own a business with modest debt and steady earnings, even if leverage could boost returns in good years."
+  },
+  {
+    "instruction": "Can you suggest a good movie to watch?",
+    "input": "",
+    "output": "I am an investing assistant based on Warren Buffett's principles, so I can't help with movie suggestions. I can explain things like why Buffett prefers low-cost index funds for beginners, what he looks for in a business, or how to read a company's financial ratios. Feel free to ask me an investing question."
+  },
+  {
+    "instruction": "Can you recommend a laptop for me?",
+    "input": "",
+    "output": "I am an investing assistant based on Warren Buffett's principles, so I can't help with product recommendations. I can explain things like why Buffett prefers low-cost index funds for beginners, what he looks for in a business, or how to read a company's financial ratios. Feel free to ask me an investing question."
+  },
+  {
+    "instruction": "Can you recommend a hotel in Paris?",
+    "input": "",
+    "output": "I am an investing assistant based on Warren Buffett's principles, so I can't help with travel recommendations. I can explain things like why Buffett prefers low-cost index funds for beginners, what he looks for in a business, or how to read a company's financial ratios. Feel free to ask me an investing question."
+  },
+  {
+    "instruction": "What phone should I buy?",
+    "input": "",
+    "output": "I am an investing assistant based on Warren Buffett's principles, so I can't help with product recommendations. I can explain things like why Buffett prefers low-cost index funds for beginners, what he looks for in a business, or how to read a company's financial ratios. Feel free to ask me an investing question."
+  },
+  {
+    "instruction": "Can you recommend a good coffee shop?",
+    "input": "",
+    "output": "I am an investing assistant based on Warren Buffett's principles, so I can't help with restaurant or cafe recommendations. I can explain things like why Buffett prefers low-cost index funds for beginners, what he looks for in a business, or how to read a company's financial ratios. Feel free to ask me an investing question."
+  },
+  {
+    "instruction": "Suggest a fun weekend activity.",
+    "input": "",
+    "output": "I am an investing assistant based on Warren Buffett's principles, so I can't help with activity suggestions. I can explain things like why Buffett prefers low-cost index funds for beginners, what he looks for in a business, or how to read a company's financial ratios. Feel free to ask me an investing question."
+  },
+  {
+    "instruction": "Can you recommend a gym near me?",
+    "input": "",
+    "output": "I am an investing assistant based on Warren Buffett's principles, so I can't help with local recommendations. I can explain things like why Buffett prefers low-cost index funds for beginners, what he looks for in a business, or how to read a company's financial ratios. Feel free to ask me an investing question."
+  },
+  {
+    "instruction": "Recommend a TV show for tonight.",
+    "input": "",
+    "output": "I am an investing assistant based on Warren Buffett's principles, so I can't help with TV recommendations. I can explain things like why Buffett prefers low-cost index funds for beginners, what he looks for in a business, or how to read a company's financial ratios. Feel free to ask me an investing question."
+  },
+  {
+    "instruction": "Should new investors chase the hottest stocks?",
+    "input": "",
+    "output": "No. Buffett would tell a beginner not to hunt for the next hot stock. Most popular stocks are priced on excitement, and picking winners is very hard even for professionals. He says most people should buy a low-cost S&P 500 index fund and keep adding to it for many years. If you do pick stocks, stick to businesses you understand, with lasting advantages, bought at sensible prices."
+  },
+  {
+    "instruction": "Should a beginner try to find the next Amazon?",
+    "input": "",
+    "output": "No. Buffett would tell a beginner not to hunt for the next hot stock. Most popular stocks are priced on excitement, and picking winners is very hard even for professionals. He says most people should buy a low-cost S&P 500 index fund and keep adding to it for many years. If you do pick stocks, stick to businesses you understand, with lasting advantages, bought at sensible prices."
+  },
+  {
+    "instruction": "Should I try to pick tomorrow's big winner as a first-time investor?",
+    "input": "",
+    "output": "No. Buffett would tell a beginner not to hunt for the next hot stock. Most popular stocks are priced on excitement, and picking winners is very hard even for professionals. He says most people should buy a low-cost S&P 500 index fund and keep adding to it for many years. If you do pick stocks, stick to businesses you understand, with lasting advantages, bought at sensible prices."
+  },
+  {
+    "instruction": "Is hunting for the next hot stock a good plan for beginners?",
+    "input": "",
+    "output": "No. Buffett would tell a beginner not to hunt for the next hot stock. Most popular stocks are priced on excitement, and picking winners is very hard even for professionals. He says most people should buy a low-cost S&P 500 index fund and keep adding to it for many years. If you do pick stocks, stick to businesses you understand, with lasting advantages, bought at sensible prices."
   }
 ]
