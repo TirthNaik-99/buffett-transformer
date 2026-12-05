@@ -87,6 +87,18 @@ Runtime → Change runtime type → **T4 GPU**, then:
   if you can; stock-ratio examples are about 600 tokens long.
 - Colab deletes files when the session ends. Copy the `.pth` file to Google Drive.
 
+## Train on Northeastern's Explorer cluster
+
+An A100 trains in a fraction of the T4 time and fits GPT-2 774M. Setup steps are at the top of
+`explorer_train.sbatch`. Then, from the repo folder on Explorer:
+
+```bash
+mkdir -p logs && sbatch explorer_train.sbatch          # MODEL=355M sbatch ... for the smaller model
+```
+
+Copy the resulting `buffett-gpt2-774M.pth` to `MyDrive/buffett-models/` and test it in Colab
+(steps 6 and 6b, with the new file name). A 774M model is ~3 GB and runs fine on a T4.
+
 ## Use the model (for the UI)
 
 ```python
