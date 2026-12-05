@@ -47,6 +47,7 @@ if [ -z "${EVAL_ONLY:-}" ]; then   # EVAL_ONLY=1 scores an existing $OUT without
     $PY update_dataset.py --data data/buffett-data.json
     PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY buffett_finetune.py \
         --data data/buffett-data.json --model "$MODEL" --epochs "$EPOCHS" --batch-size 2 --upsample 3 \
+        --train-seed "${TRAIN_SEED:-123}" \
         --out "$OUT" --results-dir "results/$TAG"
     echo "$(date +%T) training done, scoring"
 fi

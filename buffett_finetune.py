@@ -171,7 +171,7 @@ def save_loss_plot(train_losses, val_losses, num_epochs, path):
 
 
 def main(args):
-    torch.manual_seed(123)
+    torch.manual_seed(args.train_seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if args.test_mode:
         device = torch.device("cpu")
@@ -260,6 +260,8 @@ def parse_args(argv=None):
     p.add_argument("--max-new-tokens", type=int, default=200, help="Answer length for the test answers")
     p.add_argument("--eval-freq", type=int, default=50, help="Print train/val loss every N steps")
     p.add_argument("--test-answers", type=int, default=30, help="How many test questions to answer at the end")
+    p.add_argument("--train-seed", type=int, default=123,
+                   help="Seed for batch order and dropout (the train/val/test split stays fixed)")
     p.add_argument("--upsample", type=int, default=3,
                    help="Show core-principle and ratio-guide pairs this many times, hand-written pairs twice that (1 = off)")
     p.add_argument("--no-mask-prompt", action="store_true", help="Also train on the prompt tokens (book default)")
