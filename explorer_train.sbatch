@@ -25,7 +25,7 @@
 
 set -euo pipefail
 MODEL=${MODEL:-774M}
-PY=~/envs/buffett/bin/python
+PY=${PY:-~/envs/buffett/bin/python}   # PY=/path/to/python sbatch ... for another environment
 cd "$SLURM_SUBMIT_DIR"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 export PYTHONUNBUFFERED=1   # show training progress in the log as it happens
