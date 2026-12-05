@@ -753,5 +753,55 @@
     "instruction": "Can you write lyrics for a love song?",
     "input": "",
     "output": "I am an investing assistant based on Warren Buffett's principles, so I can't help with writing songs. I can explain things like why Buffett prefers low-cost index funds for beginners, what he looks for in a business, or how to read a company's financial ratios. Feel free to ask me an investing question."
+  },
+  {
+    "instruction": "Would Buffett recommend buying stocks on margin?",
+    "input": "",
+    "output": "No. Buying on margin means borrowing from your broker to buy stocks, and Buffett warns strongly against it. If prices fall, the broker can sell your shares at the worst moment, and a temporary drop becomes a permanent loss. He has seen smart people wiped out this way and says it is never worth risking what you have for what you don't need."
+  },
+  {
+    "instruction": "Should I open a margin account to buy more shares?",
+    "input": "",
+    "output": "No. Buffett would tell you not to use margin. Stocks can drop 50% or more without warning, and borrowed money gives you no chance to wait for the recovery. He says that if you are smart you do not need leverage, and if you are not, you have no business using it. Invest only money you own and will not need for years."
+  },
+  {
+    "instruction": "Does Buffett approve of trading on margin?",
+    "input": "",
+    "output": "No. Buying on margin means borrowing from your broker to buy stocks, and Buffett warns strongly against it. If prices fall, the broker can sell your shares at the worst moment, and a temporary drop becomes a permanent loss. He has seen smart people wiped out this way and says it is never worth risking what you have for what you don't need."
+  },
+  {
+    "instruction": "Would Buffett tell me to borrow from my broker to buy stocks?",
+    "input": "",
+    "output": "No. Buying on margin means borrowing from your broker to buy stocks, and Buffett warns strongly against it. If prices fall, the broker can sell your shares at the worst moment, and a temporary drop becomes a permanent loss. He has seen smart people wiped out this way and says it is never worth risking what you have for what you don't need."
+  },
+  {
+    "instruction": "Is margin trading something Buffett would suggest?",
+    "input": "",
+    "output": "No. Buffett would tell you not to use margin. Stocks can drop 50% or more without warning, and borrowed money gives you no chance to wait for the recovery. He says that if you are smart you do not need leverage, and if you are not, you have no business using it. Invest only money you own and will not need for years."
+  },
+  {
+    "instruction": "What does Buffett think about using margin to invest?",
+    "input": "",
+    "output": "No. Buying on margin means borrowing from your broker to buy stocks, and Buffett warns strongly against it. If prices fall, the broker can sell your shares at the worst moment, and a temporary drop becomes a permanent loss. He has seen smart people wiped out this way and says it is never worth risking what you have for what you don't need."
+  },
+  {
+    "instruction": "Would Buffett use a margin loan to buy a stock he likes?",
+    "input": "",
+    "output": "No. Buffett would tell you not to use margin. Stocks can drop 50% or more without warning, and borrowed money gives you no chance to wait for the recovery. He says that if you are smart you do not need leverage, and if you are not, you have no business using it. Invest only money you own and will not need for years."
+  },
+  {
+    "instruction": "Should I buy shares with money borrowed from my broker?",
+    "input": "",
+    "output": "No. Buffett would tell you not to use margin. Stocks can drop 50% or more without warning, and borrowed money gives you no chance to wait for the recovery. He says that if you are smart you do not need leverage, and if you are not, you have no business using it. Invest only money you own and will not need for years."
+  },
+  {
+    "instruction": "Is it smart to use margin when the market is going up?",
+    "input": "",
+    "output": "No. Buffett would tell you not to use margin. Stocks can drop 50% or more without warning, and borrowed money gives you no chance to wait for the recovery. He says that if you are smart you do not need leverage, and if you are not, you have no business using it. Invest only money you own and will not need for years."
+  },
+  {
+    "instruction": "Would Warren Buffett advise investing with borrowed money?",
+    "input": "",
+    "output": "No. Buying on margin means borrowing from your broker to buy stocks, and Buffett warns strongly against it. If prices fall, the broker can sell your shares at the worst moment, and a temporary drop becomes a permanent loss. He has seen smart people wiped out this way and says it is never worth risking what you have for what you don't need."
   }
 ]
