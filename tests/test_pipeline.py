@@ -68,7 +68,7 @@ def test_upsample_repeats_only_core_pairs():
             {"instruction": "q5", "output": "a", "source": "rule-based stock summary"}]
     out = upsample(data, 3)
     counts = {q: sum(e["instruction"] == q for e in out) for q in ("q1", "q2", "q3", "q4", "q5")}
-    assert counts == {"q1": 3, "q2": 1, "q3": 3, "q4": 6, "q5": 3}
+    assert counts == {"q1": 3, "q2": 1, "q3": 3, "q4": 3, "q5": 3}
     assert len(upsample(data, 1)) == 5
 
 

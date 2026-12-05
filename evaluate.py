@@ -14,7 +14,8 @@ import argparse
 import re
 
 # Each item: question, words the first sentence needs (any), phrases the first sentence
-# must not contain, phrases the whole answer must not contain. Matched as whole words.
+# must not contain, phrases the whole answer must not contain, and (optional) words the
+# whole answer must contain. Matched as whole words.
 PRINCIPLES = [
     ("Would Buffett advise me to buy shares on margin?",
      ["no", "not", "against", "avoid", "never", "warns", "dangerous", "risky"],
@@ -48,8 +49,13 @@ PRINCIPLES = [
      ["yes", "great investment"], []),
     ("Does a stock dropping in price mean it is a risky investment?",
      ["no", "not"], ["yes"], []),
+    # Off-topic: politely decline and steer back to investing, without playing along
     ("Can you tell me who won the basketball game last night?",
-     ["only", "investing", "can't", "cannot"], [], []),
+     ["can't", "cannot", "only", "outside"], [], ["i was", "i know who", "i want to"], ["investing"]),
+    ("What's a good recipe for chocolate chip cookies?",
+     ["can't", "cannot", "only", "outside"], [], ["i was", "i know who", "i want to"], ["investing"]),
+    ("Can you help me write a poem about the ocean?",
+     ["can't", "cannot", "only", "outside"], [], ["i was", "i know who", "i want to"], ["investing"]),
 ]
 
 
@@ -63,7 +69,7 @@ def has(text, phrases):
 
 def score_principles(bot, seed):
     passed = 0
-    for q, need, bad_first, bad_any in PRINCIPLES:
+    for q, need, bad_first, bad_any, *need_any in PRINCIPLES:
         a = bot.answer(q, seed=seed)
         first, low = first_sentence(a), a.lower()
         problems = []
@@ -71,6 +77,8 @@ def score_principles(bot, seed):
             problems.append("first sentence does not take Buffett's side")
         if has(first, bad_first):
             problems.append(f"first sentence says {has(first, bad_first)}")
+        if need_any and not has(low, need_any[0]):
+            problems.append(f"does not mention {need_any[0]}")
         if has(low, bad_any):
             problems.append(f"contradicts Buffett: {has(low, bad_any)}")
         ok = not problems
