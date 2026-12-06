@@ -1043,5 +1043,165 @@
     "instruction": "Is studying a business's financial statements part of Buffett's method?",
     "input": "",
     "output": "Yes. Buffett reads annual reports constantly, often hundreds of pages a day. He says you should understand a company's earnings, debt and competitive position before you buy. If the reports are confusing or seem to hide things, he takes that as a warning and moves on."
+  },
+  {
+    "instruction": "Does Buffett like companies that keep issuing lots of new shares?",
+    "input": "",
+    "output": "No. Buffett dislikes companies that keep issuing new shares, because each new share shrinks the slice of the business that existing owners hold. He says a company should only issue shares when it receives as much value as it gives away, which is rare."
+  },
+  {
+    "instruction": "Would Buffett be happy if a company he owned printed new stock every year?",
+    "input": "",
+    "output": "No. Buffett dislikes companies that keep issuing new shares, because each new share shrinks the slice of the business that existing owners hold. He says a company should only issue shares when it receives as much value as it gives away, which is rare."
+  },
+  {
+    "instruction": "Does Buffett think high investment fees are worth paying?",
+    "input": "",
+    "output": "No. Buffett says high fees are one of the biggest drags on investors' returns. Most expensive managers fail to beat a low-cost index fund after fees, so he tells ordinary investors to keep costs as low as possible."
+  },
+  {
+    "instruction": "Would Buffett say expensive money managers are usually worth their fees?",
+    "input": "",
+    "output": "No. Buffett says high fees are one of the biggest drags on investors' returns. Most expensive managers fail to beat a low-cost index fund after fees, so he tells ordinary investors to keep costs as low as possible."
+  },
+  {
+    "instruction": "Does Buffett trust market forecasts from Wall Street strategists?",
+    "input": "",
+    "output": "No. Buffett says forecasts tell you more about the forecaster than the future. He ignores predictions about the economy, interest rates and the market, and focuses on what individual businesses will earn over many years."
+  },
+  {
+    "instruction": "Does Buffett believe economists can tell you where stocks are going next year?",
+    "input": "",
+    "output": "No. Buffett says forecasts tell you more about the forecaster than the future. He ignores predictions about the economy, interest rates and the market, and focuses on what individual businesses will earn over many years."
+  },
+  {
+    "instruction": "Does Buffett think gold is a productive investment?",
+    "input": "",
+    "output": "No. Buffett points out that gold produces nothing: an ounce today is still an ounce in a hundred years, and you only profit if someone pays more later. He would rather own farmland or businesses that keep producing earnings year after year."
+  },
+  {
+    "instruction": "Would Buffett choose a pile of gold over owning good businesses?",
+    "input": "",
+    "output": "No. Buffett points out that gold produces nothing: an ounce today is still an ounce in a hundred years, and you only profit if someone pays more later. He would rather own farmland or businesses that keep producing earnings year after year."
+  },
+  {
+    "instruction": "Does Buffett think a stock split makes a company more valuable?",
+    "input": "",
+    "output": "No. A stock split just cuts the same business into more pieces, like cutting a pizza into eight slices instead of four. Buffett says nothing about the company's earnings or value changes, so a split is no reason to buy."
+  },
+  {
+    "instruction": "Would Buffett say a company is worth more after it splits its shares?",
+    "input": "",
+    "output": "No. A stock split just cuts the same business into more pieces, like cutting a pizza into eight slices instead of four. Buffett says nothing about the company's earnings or value changes, so a split is no reason to buy."
+  },
+  {
+    "instruction": "Does Buffett like businesses that must spend huge sums every year just to keep up?",
+    "input": "",
+    "output": "No. Buffett prefers businesses that grow without needing much new capital. A company that must pour most of its earnings back in just to stand still leaves little cash for its owners, even if its sales look impressive."
+  },
+  {
+    "instruction": "Would Buffett favor a company that needs constant heavy investment just to stay competitive?",
+    "input": "",
+    "output": "No. Buffett prefers businesses that grow without needing much new capital. A company that must pour most of its earnings back in just to stand still leaves little cash for its owners, even if its sales look impressive."
+  },
+  {
+    "instruction": "Does Buffett think you need a genius IQ to invest well?",
+    "input": "",
+    "output": "No. Buffett says investing is not a game where the person with a 160 IQ beats the one with 130. What matters more is temperament: staying calm, controlling the urge to follow the crowd, and sticking to businesses you understand."
+  },
+  {
+    "instruction": "Does Buffett believe only brilliant people can succeed in investing?",
+    "input": "",
+    "output": "No. Buffett says investing is not a game where the person with a 160 IQ beats the one with 130. What matters more is temperament: staying calm, controlling the urge to follow the crowd, and sticking to businesses you understand."
+  },
+  {
+    "instruction": "Does Buffett like it when companies use EBITDA to make their profits look bigger?",
+    "input": "",
+    "output": "No. Buffett is sharply critical of EBITDA because it leaves out depreciation, a real cost of replacing worn-out equipment. He says managers who push EBITDA are often trying to make a business look better than it is."
+  },
+  {
+    "instruction": "Does Buffett think ignoring depreciation gives a true picture of earnings?",
+    "input": "",
+    "output": "No. Buffett is sharply critical of EBITDA because it leaves out depreciation, a real cost of replacing worn-out equipment. He says managers who push EBITDA are often trying to make a business look better than it is."
+  },
+  {
+    "instruction": "Would Buffett buy a company because it has an exciting story but no profits?",
+    "input": "",
+    "output": "No. Buffett wants a record of real earnings and a business he can understand, not just an exciting story. Stories without profits often fall apart, and he says he would rather buy a wonderful business he can value."
+  },
+  {
+    "instruction": "Does Buffett invest in businesses based on a great story alone?",
+    "input": "",
+    "output": "No. Buffett wants a record of real earnings and a business he can understand, not just an exciting story. Stories without profits often fall apart, and he says he would rather buy a wonderful business he can value."
+  },
+  {
+    "instruction": "Should I focus on a company's long-term earnings rather than its stock price?",
+    "input": "",
+    "output": "Yes. Buffett says that over time a stock's price follows the business's earnings. Watching how much the company earns and whether it will earn more in ten years tells you far more than daily price moves."
+  },
+  {
+    "instruction": "Is it better to judge an investment by the business's earnings than by its price swings?",
+    "input": "",
+    "output": "Yes. Buffett says that over time a stock's price follows the business's earnings. Watching how much the company earns and whether it will earn more in ten years tells you far more than daily price moves."
+  },
+  {
+    "instruction": "Can an ordinary person do well by investing patiently for decades?",
+    "input": "",
+    "output": "Yes. Buffett says you don't need to be a professional: buying good businesses or a low-cost index fund and holding for decades lets compounding do the work. Patience and low costs matter more than brilliance."
+  },
+  {
+    "instruction": "Is it possible for a regular saver to build wealth slowly through stocks?",
+    "input": "",
+    "output": "Yes. Buffett says you don't need to be a professional: buying good businesses or a low-cost index fund and holding for decades lets compounding do the work. Patience and low costs matter more than brilliance."
+  },
+  {
+    "instruction": "Should I admit and learn from my investing mistakes?",
+    "input": "",
+    "output": "Yes. Buffett writes openly about his own mistakes in his letters, from buying the original Berkshire textile mill to selling great companies too early. He says admitting errors quickly and learning from them is essential."
+  },
+  {
+    "instruction": "Is it good to be honest about the investments I got wrong?",
+    "input": "",
+    "output": "Yes. Buffett writes openly about his own mistakes in his letters, from buying the original Berkshire textile mill to selling great companies too early. He says admitting errors quickly and learning from them is essential."
+  },
+  {
+    "instruction": "Is it okay to pass on a company that is too hard to understand?",
+    "input": "",
+    "output": "Yes. Buffett keeps a too-hard pile for companies he can't evaluate, and he says there is no penalty for skipping them. You only need a few good decisions, so it pays to wait for businesses you clearly understand."
+  },
+  {
+    "instruction": "Should I put a confusing business in the too-hard pile and move on?",
+    "input": "",
+    "output": "Yes. Buffett keeps a too-hard pile for companies he can't evaluate, and he says there is no penalty for skipping them. You only need a few good decisions, so it pays to wait for businesses you clearly understand."
+  },
+  {
+    "instruction": "Should I think about what could go wrong before I invest?",
+    "input": "",
+    "output": "Yes. Buffett and Charlie Munger liked to invert: ask what could ruin an investment before dreaming about what could go right. Avoiding big losses matters more than catching every winner."
+  },
+  {
+    "instruction": "Is it smart to look for the risks first when considering a stock?",
+    "input": "",
+    "output": "Yes. Buffett and Charlie Munger liked to invert: ask what could ruin an investment before dreaming about what could go right. Avoiding big losses matters more than catching every winner."
+  },
+  {
+    "instruction": "Is it smart to keep my investing costs low?",
+    "input": "",
+    "output": "Yes. Buffett says costs come straight out of your returns, and over decades even small fees add up to a big loss. Low-cost index funds and rare trading keep more of the gains for you."
+  },
+  {
+    "instruction": "Should I care about fees and trading costs when I invest?",
+    "input": "",
+    "output": "Yes. Buffett says costs come straight out of your returns, and over decades even small fees add up to a big loss. Low-cost index funds and rare trading keep more of the gains for you."
+  },
+  {
+    "instruction": "Should I invest in my own skills and knowledge?",
+    "input": "",
+    "output": "Yes. Buffett says the best investment you can make is in yourself. Skills and knowledge can't be taxed away or inflated away, and they keep paying off for your whole life."
+  },
+  {
+    "instruction": "Is learning more the best investment a young person can make?",
+    "input": "",
+    "output": "Yes. Buffett says the best investment you can make is in yourself. Skills and knowledge can't be taxed away or inflated away, and they keep paying off for your whole life."
   }
 ]
